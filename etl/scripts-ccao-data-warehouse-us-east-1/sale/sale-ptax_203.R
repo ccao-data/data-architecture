@@ -9,7 +9,7 @@ source("utils.R")
 # This script cleans and combines raw mydec data for the warehouse
 AWS_S3_RAW_BUCKET <- Sys.getenv("AWS_S3_RAW_BUCKET")
 AWS_S3_WAREHOUSE_BUCKET <- Sys.getenv("AWS_S3_WAREHOUSE_BUCKET")
-output_bucket <- file.path(AWS_S3_WAREHOUSE_BUCKET, "sale", "mydec")
+output_bucket <- file.path(AWS_S3_WAREHOUSE_BUCKET, "sale", "ptax_203")
 
 # Crosswalk ----
 
@@ -29,11 +29,21 @@ names(lookup) <- columns_crosswalk$ccao_warehouse
 # Data cleaning ----
 
 # Load raw sales files
-sales <- open_dataset(file.path(AWS_S3_RAW_BUCKET, "sale", "mydec")) %>%
+sales <- open_dataset(file.path(AWS_S3_RAW_BUCKET, "sale", "ptax_203")) %>%
+  collect()
+
+additional_pins <- open_dataset(
+  file.path(AWS_S3_RAW_BUCKET, "sale", "ptax_203_additional_pins")
+) %>%
   collect()
 
 # Clean up, then write to S3
 output <- sales %>%
+  left_join(
+    # TODO: Need to figure out how to resolve `pin` column
+    additional_pins %>% select(declaration_id, pin),
+    by = c("declaration_id")
+  ) %>%
   rename(any_of(lookup)) %>%
   (\(x) {
     # If the lookup has column names that are not in the dataset, add them as
