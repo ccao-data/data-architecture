@@ -50,9 +50,8 @@ mitre_dist <- 3
 min_poly_area <- 100
 
 walk(tax_years, \(tax_year) {
-  tax_code_geo_path <- file.path("tmp", glue("tax_code_geo_{tax_year}.parquet"))
   output_path_year <- file.path(
-    output_path, glue("year={tax_year}/part-0.parquet")
+    output_path, glue("tax_year={tax_year}/part-0.parquet")
   )
   export_path_year <- file.path(
     export_path, glue("tax_code_{tax_year}.geojson")
@@ -62,15 +61,14 @@ walk(tax_years, \(tax_year) {
   if (!object_exists(output_path_year) || !object_exists(export_path_year)) {
     # Check for cached geometry files. If they don't exist, build them from
     # scratch.
-    if (!file.exists(tax_code_geo_path)) {
-      message(glue("Building tax code geometry for {tax_year}..."))
+    message(glue("Building tax code geometry for {tax_year}..."))
 
-      # Aggregate agency names and nums by tax code and rate (which should not
-      # vary separately). This will allow us to create tax code "groups" to
-      # include in our map.
-      agencies <- dbGetQuery(
-        conn = AWS_ATHENA_CONN_NOCTUA,
-        glue_sql("
+    # Aggregate agency names and nums by tax code and rate (which should not
+    # vary separately). This will allow us to create tax code "groups" to
+    # include in our map.
+    agencies <- dbGetQuery(
+      conn = AWS_ATHENA_CONN_NOCTUA,
+      glue_sql("
         WITH tax_codes AS (
           SELECT code.tax_code_num,
             code.tax_code_rate,
@@ -99,24 +97,24 @@ walk(tax_years, \(tax_year) {
         GROUP BY tax_code_num,
           tax_code_rate
       ",
-          .con = AWS_ATHENA_CONN_NOCTUA
-        )
-      ) %>%
-        # Assign tax code group number based on unique agency names rather than
-        # tax code number. Group numbers CAN change if the underlying data
-        # changes.
-        group_by(agency_names) %>%
-        mutate(tax_code_group = cur_group_id()) %>%
-        ungroup() %>%
-        # Working with these aggregated columns as lists makes it easier to keep
-        # their elements unique as we continue to aggregate.
-        mutate(across(starts_with("agency_"), ~ str_split(.x, ", ")))
+        .con = AWS_ATHENA_CONN_NOCTUA
+      )
+    ) %>%
+      # Assign tax code group number based on unique agency names rather than
+      # tax code number. Group numbers CAN change if the underlying data
+      # changes.
+      group_by(agency_names) %>%
+      mutate(tax_code_group = cur_group_id()) %>%
+      ungroup() %>%
+      # Working with these aggregated columns as lists makes it easier to keep
+      # their elements unique as we continue to aggregate.
+      mutate(across(starts_with("agency_"), ~ str_split(.x, ", ")))
 
-      # Grab geometry and tax code for each pin. This will let us join the
-      # combined agency names we built above to the geometry for each pin.
-      pin_geometry <- dbGetQuery(
-        conn = AWS_ATHENA_CONN_NOCTUA,
-        glue_sql("
+    # Grab geometry and tax code for each pin. This will let us join the
+    # combined agency names we built above to the geometry for each pin.
+    pin_geometry <- dbGetQuery(
+      conn = AWS_ATHENA_CONN_NOCTUA,
+      glue_sql("
         SELECT DISTINCT SUBSTR(pin.pin, 1, 10) AS pin10,
           pin.tax_code_num,
           geo.geometry
@@ -125,116 +123,97 @@ walk(tax_years, \(tax_year) {
           AND pin.year = geo.year
         WHERE pin.year = '{tax_year}'
         ",
-          .con = AWS_ATHENA_CONN_NOCTUA
+        .con = AWS_ATHENA_CONN_NOCTUA
+      )
+    ) %>%
+      st_as_sf(crs = 4326) %>%
+      # The CRS for this data is set to 4326, so that's what we ingest it as,
+      # but working with 3435 is faster and more accurate for buffering and
+      # other spatial operations.
+      st_transform(crs = 3435) %>%
+      mutate(township = ccao::town_convert(substr(tax_code_num, 1, 2)))
+
+    # Determine which taxing agencies are "core" agencies for each municipality.
+    # A core agency taxes *all* pins within a given municipality.
+    core_agencies <- pin_geometry %>%
+      st_drop_geometry() %>%
+      left_join(agencies, by = "tax_code_num") %>%
+      select(pin10, municipality, agency_names) %>%
+      mutate(muni_pins = n_distinct(pin10), .by = municipality) %>%
+      unnest(cols = c(agency_names)) %>%
+      summarise(
+        agency_pins = n_distinct(pin10),
+        .by = c("municipality", "muni_pins", "agency_names")
+      ) %>%
+      mutate(core_agency = muni_pins == agency_pins) %>%
+      summarise(
+        core_agency_names = list(sort(unique(agency_names[core_agency]))),
+        .by = municipality
+      )
+
+    # Create lists of which agencies are core or peripheral for each tax code.
+    agencies <- agencies %>%
+      left_join(core_agencies, by = "municipality") %>%
+      mutate(
+        core_agencies = map2(
+          agency_names, core_agency_names,
+          ~ sort(unique(.x[.x %in% .y]))
+        ),
+        peripheral_agencies = map2(
+          agency_names, core_agency_names,
+          ~ sort(unique(.x[!.x %in% .y]))
         )
       ) %>%
-        st_as_sf(crs = 4326) %>%
-        # The CRS for this data is set to 4326, so that's what we ingest it as,
-        # but working with 3435 is faster and more accurate for buffering and
-        # other spatial operations.
-        st_transform(crs = 3435) %>%
-        mutate(township = ccao::town_convert(substr(tax_code_num, 1, 2)))
+      select(-core_agency_names)
 
-      # Determine which taxing agencies are "core" agencies for each
-      # municipality. A core agency taxes *all* pins within a given
-      # municipality.
-      core_agencies <- pin_geometry %>%
-        st_drop_geometry() %>%
-        left_join(agencies, by = "tax_code_num") %>%
-        select(pin10, municipality, agency_names) %>%
-        mutate(muni_pins = n_distinct(pin10), .by = municipality) %>%
-        unnest(cols = c(agency_names)) %>%
-        summarise(
-          agency_pins = n_distinct(pin10),
-          .by = c("municipality", "muni_pins", "agency_names")
-        ) %>%
-        mutate(core_agency = muni_pins == agency_pins) %>%
-        summarise(
-          core_agency_names = list(sort(unique(agency_names[core_agency]))),
-          .by = municipality
-        )
+    # Some PIN10s have multiple tax codes, there is one PIN10 (1230402050) that
+    # is partially in a municipality and unincorporated, and there are a few
+    # cases where stacked PIN10s with identical geometry have different tax
+    # codes (17-10-105-013 - 17-10-105-016). What this all means is that we can
+    # only aggregate by geometry in order to avoid overlap for tax code
+    # polygons. Even doing this, we're still going to have some cases where
+    # different PIN10s in different tax codes have overlapping but not identical
+    # geometry. That problem needs to be solved using a spatial intersection
+    # below.
 
-      # Create lists of which agencies are core or peripheral for each tax code.
-      agencies <- agencies %>%
-        left_join(core_agencies, by = "municipality") %>%
-        mutate(
-          core_agencies = map2(
-            agency_names, core_agency_names,
-            ~ sort(unique(.x[.x %in% .y]))
-          ),
-          peripheral_agencies = map2(
-            agency_names, core_agency_names,
-            ~ sort(unique(.x[!.x %in% .y]))
-          )
-        ) %>%
-        select(-core_agency_names)
-
-      # Some PIN10s have multiple tax codes, there is one PIN10 (1230402050)
-      # that is partially in a municipality and unincorporated, and there are a
-      # few cases where stacked PIN10s with identical geometry have different
-      # tax codes (17-10-105-013 - 17-10-105-016). What this all means is that
-      # we can only aggregate by geometry in order to avoid overlap for tax code
-      # polygons. Even doing this, we're still going to have some cases where
-      # different PIN10s in different tax codes have overlapping but not
-      # identical geometry. That problem needs to be solved using a spatial
-      # intersection below.
-
-      # Technically we could skip this step and let the overlapping polygons be
-      # resolved in the intersection step below, but this makes the intersection
-      # step faster and cleaner. It also makes it easier to see which tax codes
-      # are associated with which geometry.
-      pin_geometry_clean <- pin_geometry %>%
-        left_join(agencies, by = "tax_code_num") %>%
-        group_by(geometry) %>%
-        summarise(
-          tax_code_num = paste(unique(tax_code_num), collapse = "/"),
-          across(
-            c(
-              township, municipality, tax_code_rate, tax_code_group,
-              core_agencies, peripheral_agencies
-            ),
-            ~ list(unique(.x))
-          ),
-          across(starts_with("agency_"), ~ list(unique(unlist(.x)))),
-          .groups = "drop"
-        )
-
-      # Dissolve simplified parcel geometry by tax code. Make sure to write this
-      # to a file so that the tax groups that are used for the intersection are
-      # consistent with the groups that will be used in the final aggregation.
-      tax_code_geometry <- pin_geometry_clean %>%
-        group_by(tax_code_num) %>%
-        summarise(across(
+    # Technically we could skip this step and let the overlapping polygons be
+    # resolved in the intersection step below, but this makes the intersection
+    # step faster and cleaner. It also makes it easier to see which tax codes
+    # are associated with which geometry.
+    pin_geometry_clean <- pin_geometry %>%
+      left_join(agencies, by = "tax_code_num") %>%
+      group_by(geometry) %>%
+      summarise(
+        tax_code_num = paste(unique(tax_code_num), collapse = "/"),
+        across(
           c(
             township, municipality, tax_code_rate, tax_code_group,
-            agency_nums, agency_names, core_agencies, peripheral_agencies
+            core_agencies, peripheral_agencies
           ),
-          ~ list(unique(unlist(.x)))
-        ), .groups = "drop") %>%
-        st_make_valid()
+          ~ list(unique(.x))
+        ),
+        across(starts_with("agency_"), ~ list(unique(unlist(.x)))),
+        .groups = "drop"
+      )
 
-      tax_code_geometry %>%
-        sfarrow::st_write_parquet(tax_code_geo_path, compression = "snappy")
-    } else {
-      message(glue("Reading tax code geometry for {tax_year}..."))
-      tax_code_geometry <- sfarrow::st_read_parquet(tax_code_geo_path)
-    }
+    # Dissolve simplified parcel geometry by tax code. Make sure to write this
+    # to a file so that the tax groups that are used for the intersection are
+    # consistent with the groups that will be used in the final aggregation.
+    tax_code_geometry <- pin_geometry_clean %>%
+      group_by(tax_code_num) %>%
+      summarise(across(
+        c(
+          township, municipality, tax_code_rate, tax_code_group,
+          agency_nums, agency_names, core_agencies, peripheral_agencies
+        ),
+        ~ list(unique(unlist(.x)))
+      ), .groups = "drop") %>%
+      st_make_valid()
 
     # Resolve overlapping polygons: self-intersect tax_code_geometry to split
     # all overlaps into distinct, non-overlapping pieces.
-    intersection_file_path <- file.path(
-      "tmp", glue("pieces_{tax_year}.parquet")
-    )
-    if (!file.exists(intersection_file_path)) {
-      message(glue("Building tax code pieces for {tax_year}..."))
-      pieces <- st_intersection(tax_code_geometry)
-
-      pieces %>%
-        sfarrow::st_write_parquet(intersection_file_path)
-    } else {
-      message(glue("Reading tax code pieces for {tax_year}..."))
-      pieces <- sfarrow::st_read_parquet(intersection_file_path)
-    }
+    message(glue("Building tax code pieces for {tax_year}..."))
+    pieces <- st_intersection(tax_code_geometry)
 
     # Re-aggregate the pieces by tax code. Because the pieces are the result of
     # a spatial intersection, we need to figure out which pieces came from which
