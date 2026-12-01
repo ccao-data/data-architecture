@@ -51,13 +51,15 @@ min_poly_area <- 100
 
 walk(tax_years, \(tax_year) {
   tax_code_geo_path <- file.path("tmp", glue("tax_code_geo_{tax_year}.parquet"))
-  output_path_year <- file.path(output_path, glue("{tax_year}.parquet"))
+  output_path_year <- file.path(
+    output_path, glue("year={tax_year}/part-0.parquet")
+  )
   export_path_year <- file.path(
     export_path, glue("tax_code_{tax_year}.geojson")
   )
   # Check if output already exists in S3. If it does, skip the rest of the
   # script for this tax year.
-  if (!object_exists(output_path_year) && !object_exists(export_path_year)) {
+  if (!object_exists(output_path_year) || !object_exists(export_path_year)) {
     # Check for cached geometry files. If they don't exist, build them from
     # scratch.
     if (!file.exists(tax_code_geo_path)) {
@@ -318,7 +320,12 @@ walk(tax_years, \(tax_year) {
 
     # Write parquet file for use in Athena
     tax_code_geometry_clean %>%
-      geoparquet_to_s3(output_path_year)
+      group_by(tax_year) %>%
+      write_partitions_to_s3(
+        file.path(output_path),
+        is_spatial = TRUE,
+        overwrite = TRUE
+      )
 
     # Upload geojson to export bucket for tableau usage
     tmp_file <- tempfile(fileext = ".geojson")
