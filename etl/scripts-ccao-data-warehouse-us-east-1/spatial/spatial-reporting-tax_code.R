@@ -17,12 +17,6 @@ source("utils.R")
 # geometry errors can compound; use sf::st_make_valid() regularly throughout to
 # ensure polygon validity.
 
-# We save two artifacts during construction of the tax code map to avoid
-# repeating expensive operations: a parquet file of the tax code geometry before
-# resolving overlaps, and a parquet file of the pieces created by the
-# intersection operation. If these files exist, we read them instead of
-# rebuilding them from scratch.
-
 # Connect to Athena
 noctua_options(unload = TRUE)
 AWS_ATHENA_CONN_NOCTUA <- dbConnect(noctua::athena(), rstudio_conn_tab = FALSE)
@@ -56,11 +50,9 @@ walk(tax_years, \(tax_year) {
   export_path_year <- file.path(
     export_path, glue("tax_code_{tax_year}.geojson")
   )
-  # Check if output already exists in S3. If it does, skip the rest of the
+  # Check if all output already exists in S3. If it does, skip the rest of the
   # script for this tax year.
   if (!object_exists(output_path_year) || !object_exists(export_path_year)) {
-    # Check for cached geometry files. If they don't exist, build them from
-    # scratch.
     message(glue("Building tax code geometry for {tax_year}..."))
 
     # Aggregate agency names and nums by tax code and rate (which should not
@@ -196,9 +188,7 @@ walk(tax_years, \(tax_year) {
         .groups = "drop"
       )
 
-    # Dissolve simplified parcel geometry by tax code. Make sure to write this
-    # to a file so that the tax groups that are used for the intersection are
-    # consistent with the groups that will be used in the final aggregation.
+    # Dissolve simplified parcel geometry by tax code.
     tax_code_geometry <- pin_geometry_clean %>%
       group_by(tax_code_num) %>%
       summarise(across(
