@@ -42,7 +42,7 @@ buffer_dist <- 3
 
 # Choose a mitre distance that is large enough to create sharp corners, but
 # small enough to avoid creating overlaps. After testing, a mitre distance of 3
-# feet seems to be a good balance.
+# seems to be a good balance.
 mitre_dist <- 3
 
 walk(tax_years, \(tax_year) {
