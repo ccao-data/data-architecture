@@ -23,11 +23,7 @@ output_bucket <- file.path(
 )
 
 # Connect to Athena
-AWS_ATHENA_CONN_NOCTUA <- dbConnect(
-  noctua::athena(),
-  region_name = "us-east-1",
-  rstudio_conn_tab = FALSE
-)
+AWS_ATHENA_CONN_NOCTUA <- dbConnect(noctua::athena(), rstudio_conn_tab = FALSE)
 
 # Get S3 file addresses
 files <- grep(
