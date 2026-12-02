@@ -216,8 +216,9 @@ for (i in c("2021", "2022", "2023")) {
   }
 }
 
-# We ask valuations to update condo characteristics that we think are
-# unrealistic. This portion of the scripts updates those values.
+# We ask valuations to update condo characteristics that have been flagged as
+# suspicious (see qc.vw_pin_condo_review). This portion of the scripts updates
+# those values.
 updates <- map(
   file.path(
     "s3://ccao-data-raw-us-east-1",
@@ -235,8 +236,6 @@ updates <- map(
 ) %>%
   bind_rows() %>%
   rename_with(~ gsub("\\.", "_", tolower(.x)), .cols = everything()) %>%
-  # We have two naming structures for parking
-  mutate(new_parking_space = coalesce(new_parking_space, is_parking_space)) %>%
   select("pin", starts_with("new")) %>%
   mutate(
     pin = gsub("-", "", pin),
@@ -260,13 +259,8 @@ chars <- chars %>%
     half_baths = coalesce(new_half_baths, half_baths),
     parking_pin = coalesce(new_parking_space, parking_pin)
   ) %>%
-  select(!starts_with("new"))
-
-# PIN 20121140391007 appears twice, keep only one row
-chars <- chars %>%
-  filter(
-    !(pin == "20121140391007" & duplicated(data.frame(pin)))
-  )
+  select(!starts_with("new")) %>%
+  distinct()
 
 # Each PIN should only appear once
 dupes <- chars %>%
@@ -275,8 +269,8 @@ dupes <- chars %>%
 
 if (nrow(dupes) > 0) {
   stop(
-    "Duplicate PIN found before upload: ",
-    paste(unique(dupes$pin), collapse = ", ")
+    "Resolve duplictate PINs before upload.\n",
+    paste(capture.output(print.data.frame(dupes)), collapse = "\n")
   )
 }
 
