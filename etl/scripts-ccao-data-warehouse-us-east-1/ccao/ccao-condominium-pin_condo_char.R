@@ -23,7 +23,7 @@ output_bucket <- file.path(
 )
 
 # Connect to Athena
-AWS_ATHENA_CONN_NOCTUA <- dbConnect(noctua::athena())
+AWS_ATHENA_CONN_NOCTUA <- dbConnect(noctua::athena(), rstudio_conn_tab = FALSE)
 
 # Get S3 file addresses
 files <- grep(
@@ -212,8 +212,9 @@ for (i in c("2021", "2022", "2023")) {
   }
 }
 
-# At the end of 2024 and 2025 (tax years 2025 and 2026) valuations revisited
-# some old condos and updated their characteristics
+# We ask valuations to update condo characteristics that have been flagged as
+# suspicious (see qc.vw_pin_condo_review). This portion of the scripts updates
+# those values.
 updates <- map(
   file.path(
     "s3://ccao-data-raw-us-east-1",
@@ -221,7 +222,7 @@ updates <- map(
       AWS_S3_RAW_BUCKET,
       prefix = "ccao/condominium/pin_condo_char"
     ) %>%
-      filter(str_detect(Key, "2025|2026")) %>%
+      filter(str_detect(Key, "2025|2026|2027")) %>%
       pull(Key)
   ),
   \(x) {
@@ -234,7 +235,9 @@ updates <- map(
   select("pin", starts_with("new")) %>%
   mutate(
     pin = gsub("-", "", pin),
-    across(starts_with("new"), as.numeric),
+    # parking space is logical, everything else is numeric
+    across(starts_with("new") & !any_of("new_parking_space"), as.numeric),
+    new_parking_space = as.logical(new_parking_space),
     # Three units with 100 for unit sqft
     new_unit_sf = ifelse(new_unit_sf == 100, 1000, new_unit_sf)
   ) %>%
@@ -249,9 +252,23 @@ chars <- chars %>%
     unit_sf = coalesce(new_unit_sf, unit_sf),
     bedrooms = coalesce(new_bedrooms, bedrooms),
     full_baths = coalesce(new_full_baths, full_baths),
-    half_baths = coalesce(new_half_baths, half_baths)
+    half_baths = coalesce(new_half_baths, half_baths),
+    parking_pin = coalesce(new_parking_space, parking_pin)
   ) %>%
-  select(!starts_with("new"))
+  select(!starts_with("new")) %>%
+  distinct()
+
+# Each PIN should only appear once
+dupes <- chars %>%
+  count(pin) %>%
+  filter(n > 1)
+
+if (nrow(dupes) > 0) {
+  stop(
+    "Resolve duplictate PINs before upload.\n",
+    paste(capture.output(print.data.frame(dupes)), collapse = "\n")
+  )
+}
 
 # Upload cleaned data to S3
 chars %>%
