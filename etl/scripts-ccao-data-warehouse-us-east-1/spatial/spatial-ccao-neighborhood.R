@@ -17,7 +17,16 @@ output_bucket <- file.path(
   "spatial", "ccao", "neighborhood"
 )
 
-for (year in 2010:2025) {
+max_year <- get_bucket_df(
+  AWS_S3_WAREHOUSE_BUCKET,
+  prefix = "spatial/parcel/year="
+) %>%
+  pull(Key) %>%
+  str_extract("\\d{4}") %>%
+  as.integer() %>%
+  max()
+
+for (year in 2010:max_year) {
   output_path <- file.path(
     output_bucket, paste0("year=", year), "part-0.parquet"
   )
