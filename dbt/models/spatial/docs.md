@@ -519,6 +519,21 @@ Sourced from Cook County GIS.
 **Geometry:** `MULTIPOLYGON`
 {% enddocs %}
 
+# tax_code
+
+{% docs table_spatial_tax_code %}
+Parcel polygons grouped by Cook County tax codes.
+
+Sourced from Cook County Clerk's Office tax data and parcel shapefiles from Cook
+County GIS.
+
+Note: Some PIN10 geometries cross tax code boundaries while some PIN10s that are
+stacked on top of one another have different tax codes, so some groupings
+contain multiple tax codes.
+
+**Geometry:** `MULTIPOLYGON`
+{% enddocs %}
+
 # tif_district
 
 {% docs table_tif_district %}

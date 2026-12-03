@@ -137,7 +137,7 @@ Used within the [PTAXSIM](https://github.com/ccao-data/ptaxsim) package and data
 
 # tax_code
 
-{% docs table_tax_code %}
+{% docs table_tax_tax_code %}
 Crosswalk of tax codes by taxing agency/district.
 
 Used within the [PTAXSIM](https://github.com/ccao-data/ptaxsim) package and database.
