@@ -215,8 +215,6 @@ for (year in 2010:max_year) {
         township_name, township_code, triad_name, triad_code,
         nbhd, town_nbhd, geometry, geometry_3435
       ) %>%
-      geoparquet_to_s3(
-        file.path(output_bucket, paste0("year=", year), "part-0.parquet")
-      )
+      geoparquet_to_s3(output_path)
   }
 }
