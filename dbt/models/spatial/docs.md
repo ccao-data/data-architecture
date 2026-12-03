@@ -521,7 +521,7 @@ Sourced from Cook County GIS.
 
 # tax_code
 
-{% docs table_tax_code_spatial %}
+{% docs table_spatial_tax_code %}
 Parcel polygons grouped by Cook County tax codes.
 
 Sourced from Cook County Clerk's Office tax data and parcel shapefiles from Cook

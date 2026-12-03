@@ -201,7 +201,7 @@ sources:
         description: '{{ doc("table_subdivision") }}'
 
       - name: tax_code
-        description: '{{ doc("table_tax_code_spatial") }}'
+        description: '{{ doc("table_spatial_tax_code") }}'
 
       - name: tif_district
         description: '{{ doc("table_tif_district") }}'
