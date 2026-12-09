@@ -34,11 +34,11 @@ remote_file <- file.path(output_bucket, paste0("ihs_price_index_data.parquet"))
 # the link scraped from the html is NOT the same as the link the download button
 # on the page points to, though the underlying data are the same: the html
 # points to a self-hosted file while the download button points to AWS S3.
-data.frame(t(
-  read.xlsx(most_recent_ihs_data_url, sheet = 2, cols = 5:41)
-)) %>%
-  # Names and columns are kind of a mess after the transpose,
-  # shift up first row, shift over column names
+read.xlsx(most_recent_ihs_data_url, sheet = 2, colNames = FALSE) %>%
+  slice(-2) %>%
+  select(-c(2:4)) %>%
+  t() %>%
+  data.frame() %>%
   row_to_names(1) %>%
-  rownames_to_column("puma") %>%
+  rename(puma = 1) %>%
   write_parquet(remote_file)
