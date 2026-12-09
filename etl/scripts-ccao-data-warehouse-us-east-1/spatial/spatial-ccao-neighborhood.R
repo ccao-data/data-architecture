@@ -122,57 +122,69 @@ for (year in 2010:max_year) {
     # the boundary of the whole county, divide it into a grid, get the
     # difference between the neighborhoods and the grid, the merge the diff'd
     # grid squares to the neighborhoods
-    cook_boundary <- st_read_parquet(file.path(
+    towns <- st_read_parquet(file.path(
       AWS_S3_WAREHOUSE_BUCKET,
-      "spatial/ccao/county/2019.parquet"
+      "spatial/ccao/township/2022.parquet"
     )) %>%
       st_transform(3435)
 
-    cook_diff <- cook_boundary %>%
-      st_make_grid(cellsize = 1000) %>%
-      st_intersection(cook_boundary) %>%
-      st_difference(st_union(parcels_valid))
+    parcels_clipped <- map(unique(towns$township_code), \(town_num) {
+      town <- towns %>%
+        filter(township_code == town_num)
 
-    cook_df <- tibble(
-      geometry = cook_diff,
-      intersects = st_intersects(geometry, parcels_valid)
-    )
+      parcels_valid_town <- parcels_valid %>%
+        filter(substr(town_nbhd, 1, 2) == town_num)
 
-    # Iteratively assign grid squares to the largest touching neighborhood until
-    # no squares are left
-    while (nrow(cook_df) > 0) {
-      cook_df <- cook_df %>%
-        mutate(town_nbhd = map_chr(
-          intersects,
-          ~ ifelse(
-            length(.x) > 0,
-            parcels_valid %>%
-              slice(.x) %>%
-              filter(max(st_area(geometry)) == st_area(geometry)) %>%
-              pull(town_nbhd),
-            NA_character_
+      town_diff <- town %>%
+        st_make_grid(cellsize = 1000) %>%
+        st_intersection(town) %>%
+        st_difference(st_union(parcels_valid_town))
+
+      town_df <- tibble(
+        geometry = town_diff,
+        intersects = st_intersects(geometry, parcels_valid_town)
+      )
+
+      # Iteratively assign grid squares to the largest touching neighborhood
+      # until no squares are left
+      while (nrow(town_df) > 0) {
+        town_df <- town_df %>%
+          mutate(town_nbhd = map_chr(
+            intersects,
+            ~ ifelse(
+              length(.x) > 0,
+              parcels_valid_town %>%
+                slice(.x) %>%
+                filter(max(st_area(geometry)) == st_area(geometry)) %>%
+                pull(town_nbhd),
+              NA_character_
+            )
+          ))
+
+        parcels_valid_town <- parcels_valid_town %>%
+          bind_rows(
+            town_df %>%
+              filter(!is.na(town_nbhd)) %>%
+              select(town_nbhd, geometry)
+          ) %>%
+          group_by(town_nbhd) %>%
+          summarize(geometry = st_union(geometry))
+
+        town_df <- town_df %>%
+          filter(is.na(town_nbhd)) %>%
+          mutate(
+            geometry = st_buffer(geometry, 10),
+            intersects = st_intersects(geometry, parcels_valid_town)
           )
-        ))
+      }
 
-      parcels_valid <- parcels_valid %>%
-        bind_rows(
-          cook_df %>%
-            filter(!is.na(town_nbhd)) %>%
-            select(town_nbhd, geometry)
-        ) %>%
-        group_by(town_nbhd) %>%
-        summarize(geometry = st_union(geometry))
-
-      cook_df <- cook_df %>%
-        filter(is.na(town_nbhd)) %>%
-        mutate(
-          geometry = st_buffer(geometry, 10),
-          intersects = st_intersects(geometry, parcels_valid)
-        )
-    }
+      parcels_valid_town %>%
+        st_intersection(town)
+    }) %>%
+      bind_rows()
 
     # Re-validate output, clean, and drop slivers
-    parcels_clean <- parcels_valid %>%
+    parcels_clean <- parcels_clipped %>%
       st_transform(4326) %>%
       st_make_valid() %>%
       st_transform(3435) %>%
