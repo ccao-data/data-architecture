@@ -19,7 +19,7 @@ is triggered by sqoop-bot (runs after Sqoop grabs iasWorld data)
         bucket_count=1
     )
 }}
-
+-- Comment to force DBT ci build
 WITH uni AS (
     SELECT
         vpsi.meta_pin,
