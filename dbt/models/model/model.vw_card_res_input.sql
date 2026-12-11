@@ -22,7 +22,7 @@ is triggered by sqoop-bot (runs after Sqoop grabs iasWorld data)
         bucket_count=1
     )
 }}
-
+-- Comment to force DBT ci build
 WITH uni AS (
     SELECT * FROM {{ ref('model.vw_pin_shared_input') }}
     WHERE meta_class IN (
