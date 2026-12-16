@@ -1,0 +1,12 @@
+extend = "../../pyproject.toml"
+
+# Python models run on Athena PySpark, which is pinned to Python 3.9, so
+# avoid syntax that requires a newer runtime (e.g. `X | Y` type unions,
+# which ruff would otherwise rewrite from `typing.Union`)
+target-version = "py39"
+
+[lint]
+# `from __future__ import annotations` must be the first statement in a
+# module, but dbt embeds this file in a larger script on Athena, so we can't
+# use it
+ignore = ["FA100"]
