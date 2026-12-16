@@ -1171,7 +1171,7 @@ def get_run_date_from_run_results(run_results_filepath: str) -> str:
 def get_test_cache_path(
     run_results_filepath: str,
     manifest_filepath: str,
-    townships: tuple[str],
+    townships: tuple[str, ...],
 ) -> str:
     """Return the path to the cache where test results are stored, or an
     empty string if no cache exists yet. The `run_results_filepath` and
@@ -1224,7 +1224,7 @@ def save_test_categories_to_file(
 def get_test_categories_from_athena(
     run_results_filepath: str,
     manifest_filepath: str,
-    townships: tuple[str],
+    townships: tuple[str, ...],
 ) -> list[TestCategory]:
     """Load a list of TestCategory objects by querying Athena for
     test results generated from a `dbt test --store-failures` call,
@@ -1245,7 +1245,7 @@ def get_test_categories_from_athena(
 def get_test_categories(
     run_results: dict,
     manifest: dict,
-    townships: tuple[str],
+    townships: tuple[str, ...],
 ) -> list[TestCategory]:
     """Given two artifacts from a `dbt test --store-failures` call (a
     run_results.json file dict and a manifest.json file dict) and an optional
