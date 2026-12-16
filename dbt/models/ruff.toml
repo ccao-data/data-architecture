@@ -1,12 +1,12 @@
+# Set some specific ruff configs for our Python models, which run on Athena
+# PySpark and so are pinned to Python 3.9. See:
+# https://docs.aws.amazon.com/athena/latest/ug/notebooks-import-files-libraries.html
 extend = "../../pyproject.toml"
 
-# Python models run on Athena PySpark, which is pinned to Python 3.9, so
-# avoid syntax that requires a newer runtime (e.g. `X | Y` type unions,
-# which ruff would otherwise rewrite from `typing.Union`)
 target-version = "py39"
 
 [lint]
-# `from __future__ import annotations` must be the first statement in a
-# module, but dbt embeds this file in a larger script on Athena, so we can't
-# use it
+# `from __future__ import annotations` must be the first statement in a module,
+# but dbt embeds every Python model in a larger script on Athena at runtime, so
+# we can't use it
 ignore = ["FA100"]
