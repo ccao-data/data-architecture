@@ -33,7 +33,7 @@ The queries that generate these reports run against our data warehouse, which in
 staff member will request a report during the middle of the workday, and they will need the most recent data, which will not exist in
 our warehouse yet. In these cases, you can use the --print-table-refresh-command flag to output a command that you can run on the server to refresh
 any iasWorld tables that these reports use.
-"""  # noqa: E501
+"""
 CLI_EXAMPLE = """Example usage to output the 2024 town close QC report for Hyde Park:
 
     python scripts/export_qc_town_close_reports.py --township 70 --year 2024
@@ -45,7 +45,7 @@ To output the town close QC report for Hyde Park in the current year:
 To get a command to run to refresh iasWorld tables prior to export:
 
     python scripts/export_qc_town_close_reports.py --township 70 --year 2024 --print-table-refresh-command
-"""  # noqa: E501
+"""
 
 
 def parse_args() -> argparse.Namespace:
@@ -103,9 +103,9 @@ def main():
     townships: list[Township] = []
     if args.township:
         for code in args.township:
-            if town := TOWNSHIPS_BY_CODE.get(code):
-                townships.append(town)
-            elif town := TOWNSHIPS_BY_NAME.get(code.lower()):
+            if (town := TOWNSHIPS_BY_CODE.get(code)) or (
+                town := TOWNSHIPS_BY_NAME.get(code.lower())
+            ):
                 townships.append(town)
             else:
                 raise ValueError(f"Town code/name not recognized: {code}")

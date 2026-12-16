@@ -4,8 +4,6 @@
 sc.addPyFile("s3://ccao-athena-dependencies-us-east-1/assesspy==2.0.2.zip")
 
 
-from typing import Union
-
 import assesspy as ap
 import pandas as pd
 from pyspark.sql.functions import col, lit
@@ -32,8 +30,8 @@ SPARK_SCHEMA = (
 
 
 def ccao_drop_outliers(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> tuple[pd.Series, pd.Series, float]:
     """
     Helper function to drop the top and bottom N% (usually 5%) of the input
@@ -55,8 +53,8 @@ def ccao_drop_outliers(
 
 def ccao_metric(
     fun: callable,
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> dict:
     """
     Helper function to calculate a metric, its confidence interval, and
@@ -91,8 +89,8 @@ def ccao_metric(
 
 
 def ccao_median(
-    estimate: Union[list[int], list[float], pd.Series],
-    sale_price: Union[list[int], list[float], pd.Series],
+    estimate: list[int] | list[float] | pd.Series,
+    sale_price: list[int] | list[float] | pd.Series,
 ) -> dict:
     """
     Calculates the median ratio of estimate to sale price, excluding outliers.

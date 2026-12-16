@@ -292,7 +292,7 @@ def save_model_to_workbook(
         model.df.to_excel(
             writer,
             sheet_name=model.sheet_name,
-            header=False if template_exists else True,
+            header=not template_exists,
             index=False,
             # Startrow is 0-indexed, whereas the config is 1-indexed
             startrow=model.start_row - 1 if template_exists else 0,
@@ -313,7 +313,7 @@ def save_model_to_workbook(
                     displayName="Query_Results",
                     ref=(
                         f"A1:{get_column_letter(sheet.max_column)}"
-                        f"{str(sheet.max_row)}"
+                        f"{sheet.max_row!s}"
                     ),
                 )
                 table.tableStyleInfo = TableStyleInfo(

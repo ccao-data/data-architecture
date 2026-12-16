@@ -356,7 +356,7 @@ def build_query_dict(
             logger.warning(exception_message)
         if len(columns_not_in_athena) > 0:
             exception_message += f"\nColumns on Socrata but not in Athena: {columns_not_in_athena}"
-            raise Exception(exception_message)
+            raise ValueError(exception_message)
 
     # Limit pull to columns present in open data asset
     columns = columns[columns["column"].isin(asset_columns)]

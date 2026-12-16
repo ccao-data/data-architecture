@@ -194,7 +194,7 @@ def check_tests(file_path):
                             if "name" in test:
                                 test_names.append(test["name"])
                             else:
-                                for test_type, test_details in test.items():
+                                for test_details in test.values():
                                     if (
                                         isinstance(test_details, dict)
                                         and "name" in test_details
@@ -379,10 +379,10 @@ def check_all_files(directory):
         if "venv" in root:
             continue
         for file in files:
-            if (
-                file.endswith(".yaml")
-                or file.endswith(".yml")
-                or (file in ("docs.md", "columns.md", "shared_columns.md"))
+            if file.endswith((".yaml", ".yml")) or file in (
+                "docs.md",
+                "columns.md",
+                "shared_columns.md",
             ):
                 file_paths_to_check.append(os.path.join(root, file))
 
@@ -411,7 +411,7 @@ def check_files(file_paths: list[str]):
             raise ValueError(
                 f"check_files got a filepath that doesn't exist: {file_path}"
             )
-        if file_path.endswith(".yaml") or file_path.endswith(".yml"):
+        if file_path.endswith((".yaml", ".yml")):
             unsorted_columns, errors = check_columns(file_path)
             for key, value in unsorted_columns.items():
                 unsorted_columns_files[key] += value

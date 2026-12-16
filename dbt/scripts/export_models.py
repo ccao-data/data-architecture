@@ -27,7 +27,7 @@ A few configuration values can be set on any model to support exporting:
     * config.meta.export_format (optional): Formatting to apply to the output workbook. Useful for specific types of formatting, like alignment
       and number formats, that Excel can only apply after populating a template with data
         * format_blanks_as_empty_string (optional): When True, indicates to the script to export blanks as empty strings instead of nulls. Defaults to False.
-"""  # noqa: E501
+"""
 CLI_EXAMPLE = """Example usage to output the 2024 non-tri town close QC report for Leyden, which is a non-tri town in 2024:
 
     python scripts/export_models.py --selector select_qc_report_town_close_non_tri --where "township_code = '20' and taxyr = '2024'"
@@ -39,7 +39,7 @@ To output the 2024 tri town close QC report for Hyde Park, which is a tri town i
 To output the 2024 AHSAP property report for Hyde Park:
 
     python3 scripts/export_models.py --select qc.vw_change_in_ahsap_values --where "township_code = '70' and taxyr = '2024'"
-"""  # noqa: E501
+"""
 
 
 def parse_args():
@@ -106,9 +106,6 @@ if __name__ == "__main__":
 
         logger.info("Export completed successfully.")
 
-    except Exception as e:
-        logger.error(
-            str(e) or f"{type(e).__name__} raised with no message",
-            exc_info=True,
-        )
+    except Exception:
+        logger.exception("Model export failed")
         raise
