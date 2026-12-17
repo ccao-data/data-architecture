@@ -69,7 +69,7 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_IAM_ROLE_TO_ASSUME_ARN }}
           aws-account-id: ${{ secrets.AWS_ACCOUNT_ID }}
-          role-duration-seconds: 21600
+          role-duration-seconds: 28800
 
       - name: Install Python dependencies
         working-directory: socrata
