@@ -1,12 +1,12 @@
 # All available hooks: https://pre-commit.com/hooks.html
 repos:
   - repo: https://github.com/sqlfluff/sqlfluff
-    rev: 3.1.0
+    rev: 3ef765df7af5d6a2b7a02d729e6eacfb49cfa408 # 3.1.0
     hooks:
       - id: sqlfluff-lint
       - id: sqlfluff-fix
   - repo: https://github.com/tconbeer/sqlfmt
-    rev: v0.19.2
+    rev: 448ce4b6e3ee0488562449274f07a92095397d37 # v0.32.0
     hooks:
       - id: sqlfmt
         entry: >-
@@ -30,7 +30,7 @@ repos:
       # Formatter
       - id: ruff-format
   - repo: https://github.com/lorenzwalthert/precommit
-    rev: 2e05db3fea9db1e0a8e3c84540219c7e0a0915ff # v0.4.3.9030
+    rev: c58a343b652b5fe6b8723907e82eb0546025fb86 # v0.4.3.9035
     hooks:
       - id: style-files
         args: [--style_pkg=styler, --style_fun=tidyverse_style]
@@ -41,7 +41,7 @@ repos:
       - id: no-browser-statement
       - id: no-debug-statement
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # v1.38.0
     hooks:
       - id: yamllint
         args: [--strict]
