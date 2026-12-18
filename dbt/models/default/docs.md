@@ -106,9 +106,7 @@ either a current-year exemption or a Certificate of Error.
   all. Some 2024 CofEs may also be missing, since staff did not always process
   them in iasWorld when this practice began.
 - Only includes exemption codes that are active in `iasworld.excode` for a
-  given year. In tax years 2021 and 2022, the 100% veterans with disabilities
-  codes (`DV4` and `DV-4`) are deactivated in `iasworld.excode`, so roughly
-  2,200 PINs with these exemptions in 2022 are excluded from this view.
+  given year.
 
 **Primary Key**: `year`, `pin`
 {% enddocs %}
@@ -134,9 +132,7 @@ see `default.vw_pin_exe`.
   all. Some 2024 CofEs may also be missing, since staff did not always process
   them in iasWorld when this practice began.
 - Only includes exemption codes that are active in `iasworld.excode` for a
-  given year. In tax years 2021 and 2022, the 100% veterans with disabilities
-  codes (`DV4` and `DV-4`) are deactivated in `iasworld.excode`, so roughly
-  2,200 PINs with these exemptions in 2022 are excluded from this view.
+  given year.
 
 **Primary Key**: `year`, `pin`, `ptax_exe`
 {% enddocs %}
