@@ -97,6 +97,17 @@ if they have exemptions for a given year. Exemption EAV amounts can indicate
 either a current-year exemption or a Certificate of Error.
 `default.vw_pin_exe_long` can be used to disambiguate between the two.
 
+### Nuance
+
+- Only includes approved exemptions (`iasworld.exadmn.exstat = 'A'`).
+- Exemptions granted via Certificate of Error (CofE) only appear in this view
+  if the CofE was first processed in iasWorld. CofEs processed outside
+  iasWorld, which make up most CofEs before tax year 2024, have no record at
+  all. Some 2024 CofEs may also be missing, since staff did not always process
+  them in iasWorld when this practice began.
+- Only includes exemption codes that are active in `iasworld.excode` for a
+  given year.
+
 **Primary Key**: `year`, `pin`
 {% enddocs %}
 
@@ -111,6 +122,17 @@ if they have exemptions for a given year.
 This view is long, meaning a PIN can have multiple rows in a year, one for
 each exemption that the PIN has in that year. For a wide version of the view,
 see `default.vw_pin_exe`.
+
+### Nuance
+
+- Only includes approved exemptions (`iasworld.exadmn.exstat = 'A'`).
+- Exemptions granted via Certificate of Error (CofE) only appear in this view
+  if the CofE was first processed in iasWorld. CofEs processed outside
+  iasWorld, which make up most CofEs before tax year 2024, have no record at
+  all. Some 2024 CofEs may also be missing, since staff did not always process
+  them in iasWorld when this practice began.
+- Only includes exemption codes that are active in `iasworld.excode` for a
+  given year.
 
 **Primary Key**: `year`, `pin`, `ptax_exe`
 {% enddocs %}

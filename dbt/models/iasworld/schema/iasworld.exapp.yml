@@ -29,7 +29,13 @@ sources:
           - name: apaddr3
             description: Applicant address line 3
           - name: apdate
-            description: Application / renewal date
+            description: |
+              Application / renewal date.
+
+              Sparsely populated, especially before tax year 2023. Values for
+              older tax years are data entry dates from 2024 or later, not
+              filing dates. For online filing dates, see
+              `iasworld.exadmn.exdate`.
           - name: apname
             description: Applicant name
           - name: apphone

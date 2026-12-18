@@ -75,9 +75,32 @@ sources:
           - name: excode
             description: '{{ doc("column_excode") }}'
           - name: exdate
-            description: Date of exemption
+            description: |
+              Date of exemption.
+
+              This is **not** a decision date. For applications filed online
+              via SmartFile, it is the filing date. For other applications
+              (paper uploads or data converted from the legacy system) it is
+              often null, or contains batch processing or conversion dates.
+              Some values are placeholders or invalid dates that precede the
+              tax year.
           - name: exstat
-            description: Exemption status
+            description: |
+              Exemption status.
+
+              Possible values include:
+
+              - `A`: Approved
+              - `D`: Denied
+              - `P`: Pending
+              - `R`: Renewal mailed but not returned. Only used since tax year
+                2024. Records with this status are typically removed the
+                following year
+
+              Any other values are data errors.
+
+              Before tax year 2024, nearly all records are `A`. As such, denial
+              or renewal analysis is not reliable before 2024.
           - name: iasw_id
             description: '{{ doc("column_iasw_id") }}'
           - name: jur
@@ -107,7 +130,11 @@ sources:
           - name: parid
             description: '{{ doc("shared_column_pin") }}'
           - name: reascd
-            description: Exemption reason code
+            description: |
+              Exemption reason code.
+
+              Codes starting with `D` are typically denial reasons, and codes
+              starting with `P` are typically pending reasons.
           - name: recnr
             description: '{{ doc("column_recnr") }}'
           - name: rectype
@@ -119,7 +146,12 @@ sources:
           - name: repaddr3
             description: Representative address line 3
           - name: repname
-            description: Representative name
+            description: |
+              Representative name.
+
+              Despite the column name, this appears as "Applicant" under
+              "Filer contact information" in the iasWorld UI, and usually
+              matches `iasworld.exapp.apname` when both are populated.
           - name: repname2
             description: Representative name 2
           - name: repphone

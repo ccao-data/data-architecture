@@ -137,6 +137,21 @@ Field inspection tracking table.
 {% docs table_exadmn %}
 Exemption applications table.
 
+### Nuance
+
+- Records before tax year 2024 are almost entirely approvals (`exstat = 'A'`).
+  Denials were not recorded in the legacy system, and renewal tracking
+  (`exstat = 'R'`) began in tax year 2024.
+- Exemptions granted via Certificate of Error (CofE) only have a record in
+  this table (and in `iasworld.exapp` and `iasworld.exdet`) if the CofE was
+  first processed in iasWorld. CofEs processed outside iasWorld, which make up
+  most CofEs before tax year 2024, have no record at all. Some 2024 CofEs
+  may also be missing, since staff did not always process them in iasWorld
+  when this practice began.
+- Data converted from the legacy system is missing a lot of personally
+  identifiable information, such as applicant names. This is especially
+  common for veterans with disabilities exemptions before tax year 2024.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
 {% enddocs %}
 
@@ -144,6 +159,13 @@ Exemption applications table.
 
 {% docs table_exapp %}
 Exemption applicant information table.
+
+### Nuance
+
+- Data converted from the legacy system is missing a lot of personally
+  identifiable information, so applicant names are often missing for older
+  records. This is especially common for veterans with disabilities
+  exemptions before tax year 2024.
 
 **Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
 {% enddocs %}
@@ -197,6 +219,15 @@ apply to AV rather than EAV, the most notable being
 
 {% docs table_exdet %}
 Exemption administration detail lines tied to all or part of a parcel.
+
+### Nuance
+
+- Exemptions granted via Certificate of Error (CofE) only have a record in
+  this table (and in `iasworld.exadmn` and `iasworld.exapp`) if the CofE was
+  first processed in iasWorld. CofEs processed outside iasWorld, which make up
+  most CofEs before tax year 2024, have no record at all. Some 2024 CofEs
+  may also be missing, since staff did not always process them in iasWorld
+  when this practice began.
 
 **Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `excode`,
 `lineno`, `scrn`, `fld`
