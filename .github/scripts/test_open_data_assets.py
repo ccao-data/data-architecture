@@ -20,7 +20,6 @@ import datetime
 import io
 import json
 import sys
-import typing
 
 import agate
 import requests
@@ -62,7 +61,7 @@ def main() -> None:
     with open(dbt_manifest_path) as dbt_manifest_file:
         dbt_manifest_json = json.loads(dbt_manifest_file.read())
 
-    diffs: typing.List[typing.List[typing.Dict]] = []
+    diffs: list[list[dict]] = []
 
     for exposure in dbt_manifest_json["exposures"].values():
         exposure_meta = exposure.get("meta", {})
@@ -180,13 +179,13 @@ def main() -> None:
 
 def diff_row_counts(
     athena_model_name: str,
-    athena_model_row_counts: typing.List[typing.Dict],
+    athena_model_row_counts: list[dict],
     open_data_asset_name: str,
-    open_data_asset_row_counts: typing.List[typing.Dict],
+    open_data_asset_row_counts: list[dict],
     athena_model_year_field: str = DEFAULT_YEAR_FIELD,
     open_data_asset_year_field: str = DEFAULT_YEAR_FIELD,
-    buffers: typing.Dict[str, float] = BUFFERS,
-) -> typing.List[typing.Dict]:
+    buffers: dict[str, float] = BUFFERS,
+) -> list[dict]:
     """Check whether two lists of row count dicts are the same. Applies a
     buffer to the current year of data to account for the fact that more
     recent years may have incomplete data.
@@ -223,7 +222,7 @@ def diff_row_counts(
     last_year_int = current_year_int - 1
     current_year, last_year = str(current_year_int), str(last_year_int)
 
-    formatted_rows: typing.List[typing.Dict] = []
+    formatted_rows: list[dict] = []
 
     for model_row_count_dict in athena_model_row_counts:
         model_year = model_row_count_dict[athena_model_year_field]
@@ -241,7 +240,7 @@ def diff_row_counts(
         else:
             # No matching year found, so these two datasets must be different
             formatted_rows.append(
-                {**base_formatted_row, **{open_data_asset_name: None}}
+                {**base_formatted_row, open_data_asset_name: None}
             )
             continue
 
@@ -258,7 +257,7 @@ def diff_row_counts(
 
         if not counts_match:
             formatted_rows.append(
-                {**base_formatted_row, **{open_data_asset_name: asset_count}}
+                {**base_formatted_row, open_data_asset_name: asset_count}
             )
 
     # Reverse the comparison to check for years that are in open data, but not

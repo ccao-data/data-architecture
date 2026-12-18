@@ -92,6 +92,7 @@ using (pin10, year)
 # dbt/models/default/default.new_model.py
 import pandas as pd
 
+
 def model(dbt, spark_session):
     raw_foobar = dbt.source("raw", "foobar")
     vw_pin_universe = dbt.ref("default.vw_pin_universe")

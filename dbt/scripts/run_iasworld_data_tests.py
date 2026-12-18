@@ -92,11 +92,11 @@ class TestResult:
         self,
         name: str,
         table_name: str,
-        column_name: typing.Optional[str],
+        column_name: str | None,
         status: Status,
         description: str,
         elapsed_time: decimal.Decimal,
-        failing_rows: typing.Optional[typing.List[typing.Dict]] = None,
+        failing_rows: list[dict] | None = None,
     ) -> None:
         """
         The failing_rows list should be formatted like the rows
@@ -109,21 +109,21 @@ class TestResult:
         self.status = status
         self.description = description
         self.elapsed_time = elapsed_time
-        self.failing_rows: typing.List[typing.Dict] = failing_rows or []
+        self.failing_rows: list[dict] = failing_rows or []
 
     @property
-    def fieldnames(self) -> typing.List[str]:
+    def fieldnames(self) -> list[str]:
         """Return a list of strings representing the fieldnames for any
         failing_rows of this test. Returns an empty list if the test
         passed."""
         fieldnames = []
         for row in self.failing_rows:
-            for fieldname in row.keys():
+            for fieldname in row:
                 if fieldname not in fieldnames:
                     fieldnames.append(fieldname)
         return fieldnames
 
-    def to_dict(self) -> typing.Dict:
+    def to_dict(self) -> dict:
         """Serialize the TestResult object as a dictionary."""
         return {
             "name": self.name,
@@ -136,7 +136,7 @@ class TestResult:
         }
 
     @classmethod
-    def from_dict(cls, result_dict: typing.Dict) -> "TestResult":
+    def from_dict(cls, result_dict: dict) -> "TestResult":
         """Deserialize a TestResult object from a dictionary."""
         return TestResult(
             name=result_dict["name"],
@@ -151,7 +151,7 @@ class TestResult:
     def __repr__(self) -> str:
         return f"TestResult({self.to_dict()!r})"
 
-    def split_by_township(self) -> typing.List["TownshipTestResult"]:
+    def split_by_township(self) -> list["TownshipTestResult"]:
         """Split out this TestResult object into one or more
         TownshipTestResults based on the township code of each failing row. If
         there are no failing rows, or if all the failing rows have a null
@@ -159,9 +159,7 @@ class TestResult:
         whose township_code is None."""
         # Split out the failing rows by township so that we know which
         # townships are represented in this test's failures
-        failing_rows_by_township: typing.Dict[
-            typing.Optional[str], typing.List[typing.Dict]
-        ] = {}
+        failing_rows_by_township: dict[str | None, list[dict]] = {}
         for row in self.failing_rows:
             township_code = row.get(TOWNSHIP_FIELD)
             if not failing_rows_by_township.get(township_code):
@@ -205,9 +203,7 @@ class TownshipTestResult(TestResult):
     since passing tests have no township (or, thinking of it differently,
     passing tests encompass all of the townships)."""
 
-    def __init__(
-        self, township_code: typing.Optional[str], *args, **kwargs
-    ) -> None:
+    def __init__(self, township_code: str | None, *args, **kwargs) -> None:
         self.township_code = township_code
         super().__init__(*args, **kwargs)
 
@@ -218,14 +214,14 @@ class TestCategory:
     results for output to a workbook and saving them to a cache."""
 
     # Names of fields that are used for debugging
-    possible_debugging_fieldnames = [TEST_NAME_FIELD, DOCS_URL_FIELD]
+    possible_debugging_fieldnames = (TEST_NAME_FIELD, DOCS_URL_FIELD)
     # Names of fields that identify the test
-    possible_test_metadata_fieldnames = [
+    possible_test_metadata_fieldnames = (
         *[SOURCE_TABLE_FIELD, DESCRIPTION_FIELD],
         *possible_debugging_fieldnames,
-    ]
+    )
     # Names of fields that are used for diagnostics
-    possible_diagnostic_fieldnames = [
+    possible_diagnostic_fieldnames = (
         TAXYR_FIELD,
         PARID_FIELD,
         CARD_FIELD,
@@ -234,22 +230,22 @@ class TestCategory:
         TOWNSHIP_FIELD,
         WHO_FIELD,
         WEN_FIELD,
-    ]
+    )
     # The complete set of fixed fields
-    possible_fixed_fieldnames = [
+    possible_fixed_fieldnames = (
         *possible_test_metadata_fieldnames,
         *possible_diagnostic_fieldnames,
-    ]
+    )
 
     def __init__(
         self,
         category: str,
-        results: typing.Optional[typing.List[TestResult]] = None,
+        results: list[TestResult] | None = None,
     ) -> None:
         self.category = category
-        self.test_results: typing.List[TestResult] = results or []
+        self.test_results: list[TestResult] = results or []
 
-    def to_dict(self) -> typing.Dict:
+    def to_dict(self) -> dict:
         """Serialize the TestCategory object as a dictionary."""
         return {
             "category": self.category,
@@ -257,7 +253,7 @@ class TestCategory:
         }
 
     @classmethod
-    def from_dict(cls, category_dict: typing.Dict) -> "TestCategory":
+    def from_dict(cls, category_dict: dict) -> "TestCategory":
         """Deserialize a TestCategory object from a dictionary."""
         return TestCategory(
             category=category_dict["category"],
@@ -279,7 +275,7 @@ class TestCategory:
         )
 
     @property
-    def fieldnames(self) -> typing.List[str]:
+    def fieldnames(self) -> list[str]:
         """Get a list of fieldnames that encapsulates all of the fieldnames
         for all of the rows of tests tracked by this group."""
         fieldnames = []
@@ -304,7 +300,7 @@ class TestCategory:
         return fieldnames
 
     @property
-    def rows(self) -> typing.List[typing.List]:
+    def rows(self) -> list[list]:
         """Format the rows of tests tracked by this group, with
         fieldname data excluded. The combination of this property and the
         `fieldnames` property can be used to write to a csv.Writer or
@@ -320,7 +316,7 @@ class TestCategory:
     def status(self) -> Status:
         """Return an aggregate status for this category based on the statuses
         of its TestResult objects."""
-        statuses = set(result.status for result in self.test_results)
+        statuses = {result.status for result in self.test_results}
         # case/match syntax doesn't work with sets, unfortunately
         if statuses == {Status.PASS}:
             return Status.PASS
@@ -410,11 +406,12 @@ class TestCategory:
                 continue
 
             # Save merged cell info
-            for cell_range in [
-                f"{col_group_indexes[0]}1:{col_group_indexes[-1]}1",
-                f"{col_group_indexes[0]}2:{col_group_indexes[-1]}2",
-            ]:
-                merged_cell_range.append(cell_range)
+            merged_cell_range.extend(
+                [
+                    f"{col_group_indexes[0]}1:{col_group_indexes[-1]}1",
+                    f"{col_group_indexes[0]}2:{col_group_indexes[-1]}2",
+                ]
+            )
 
             # Fill out and format grouping header
             title_cell = openpyxl.cell.WriteOnlyCell(
@@ -526,7 +523,7 @@ class TestCategory:
             sheet.merged_cells.ranges.add(cell_range)
 
     @property
-    def debugging_fieldnames(self) -> typing.List[str]:
+    def debugging_fieldnames(self) -> list[str]:
         """Get a list of fieldnames (e.g. ["foo", "bar"]) for fields that
         are used for debugging."""
         return self._filter_for_existing_fieldnames(
@@ -542,7 +539,7 @@ class TestCategory:
         )
 
     @property
-    def test_metadata_fieldnames(self) -> typing.List[str]:
+    def test_metadata_fieldnames(self) -> list[str]:
         """Get a list of fieldnames (e.g. ["foo", "bar"]) for fields that
         are used for identifying tests."""
         return self._filter_for_existing_fieldnames(
@@ -558,7 +555,7 @@ class TestCategory:
         )
 
     @property
-    def diagnostic_fieldnames(self) -> typing.List[str]:
+    def diagnostic_fieldnames(self) -> list[str]:
         """Get a list of fieldnames (e.g. ["foo", "bar"]) for fields that
         are used for diagnostics."""
         return self._filter_for_existing_fieldnames(
@@ -574,7 +571,7 @@ class TestCategory:
         )
 
     @property
-    def fixed_fieldnames(self) -> typing.List[str]:
+    def fixed_fieldnames(self) -> list[str]:
         """Get a list of fieldnames (e.g. ["foo", "bar"]) for fields that
         are fixed (i.e. whose position is always at the start of the sheet,
         for diagnostic purposes)."""
@@ -592,7 +589,7 @@ class TestCategory:
         )
 
     @property
-    def nonfixed_fieldnames(self) -> typing.List[str]:
+    def nonfixed_fieldnames(self) -> list[str]:
         """Get a list of field names (e.g. ["foo", "bar"]) for fields that
         are nonfixed (i.e. whose position comes after the fixed fields in the
         sheet and are thus variable)."""
@@ -609,8 +606,8 @@ class TestCategory:
         return self._filter_for_existing_field_indexes(nonfixed_fieldnames)
 
     def _filter_for_existing_fieldnames(
-        self, possible_fieldnames: typing.List[str]
-    ) -> typing.List[str]:
+        self, possible_fieldnames: typing.Sequence[str]
+    ) -> list[str]:
         """Helper function to filter a list of `possible_fieldnames` for
         only those fields that exist in the test group, returning the
         names of the fields (e.g. ["foo", "bar"])."""
@@ -622,7 +619,7 @@ class TestCategory:
         ]
 
     def _filter_for_existing_field_indexes(
-        self, possible_fieldnames: typing.List[str]
+        self, possible_fieldnames: typing.Sequence[str]
     ) -> tuple:
         """Helper function to filter a list of `possible_fieldnames` for
         only those fields that exist in the test group, returning the
@@ -664,7 +661,7 @@ Outputs three files to the directory specified by the `--output-dir` flag:
      partitioned by year of run and prepped for upload to S3
 
 Each sheet in the output workbook represents a category of test, e.g. "valid_range" or "not_null"; each row in a sheet represents a row in
-a database that failed a test, with enough metadata that a reader can figure out what conditions caused the test to fail and investigate the root cause."""  # noqa: E501
+a database that failed a test, with enough metadata that a reader can figure out what conditions caused the test to fail and investigate the root cause."""
 
 # Examples to use in the command line interface docstring
 CLI_EXAMPLE = """Example usage with no options provided:
@@ -686,7 +683,7 @@ Example usage to skip running tests, and instead reuse results from a previous r
 
     python3 run_iasworld_data_tests.py --use-cached
 
-"""  # noqa: E501
+"""
 
 
 def main() -> None:
@@ -771,7 +768,7 @@ def main() -> None:
     args = parser.parse_args()
 
     output_dir = args.output_dir
-    townships = args.township if args.township else tuple()
+    townships = args.township if args.township else ()
     use_cached = args.use_cached
     skip_artifacts = args.skip_artifacts
     defer = args.defer
@@ -783,7 +780,7 @@ def main() -> None:
     run_results_filepath = os.path.join("target", "run_results.json")
     manifest_filepath = os.path.join("target", "manifest.json")
 
-    date_today = datetime.datetime.today().strftime("%Y-%m-%d")
+    date_today = datetime.datetime.today().strftime("%Y-%m-%d")  # noqa: DTZ002
     if output_dir is None:
         output_dir = f"iasworld_test_results_{date_today}"
 
@@ -917,7 +914,7 @@ def main() -> None:
             table,
             metadata_root_path,
             partition_cols,
-            basename_template="%s_%s_{i}.parquet" % (run_date, run_id),
+            basename_template=f"{run_date}_{run_id}_{{i}}.parquet",
         )
         print(f"{tablename} metadata saved to {metadata_root_path}/")
 
@@ -989,7 +986,7 @@ class TestRunMetadata:
             git_author=git_author,
         )
 
-    def to_dict(self) -> typing.Dict:
+    def to_dict(self) -> dict:
         return dataclasses.asdict(self)
 
 
@@ -1002,10 +999,10 @@ class TestRunResultMetadata:
     run_year: str  # Duplicated with TestRunMetadata for partitioning
     test_name: str
     table_name: str
-    column_name: typing.Optional[str]
+    column_name: str | None
     category: str
     description: str
-    township_code: typing.Optional[str]
+    township_code: str | None
     status: str  # Serialize Status enum to str for output to parquet
     elapsed_time: decimal.Decimal
     num_failing_rows: int
@@ -1013,9 +1010,9 @@ class TestRunResultMetadata:
     @classmethod
     def create_list(
         cls,
-        test_categories: typing.List[TestCategory],
+        test_categories: list[TestCategory],
         run_results_filepath: str,
-    ) -> typing.List["TestRunResultMetadata"]:
+    ) -> list["TestRunResultMetadata"]:
         """Generate a list of TestRunMetadata object from a list of
         TestCategory objects representing the categories in the run and a
         filepath to a run_results.json file."""
@@ -1042,7 +1039,7 @@ class TestRunResultMetadata:
             for township_result in test_result.split_by_township()
         ]
 
-    def to_dict(self) -> typing.Dict:
+    def to_dict(self) -> dict:
         return dataclasses.asdict(self)
 
 
@@ -1057,31 +1054,31 @@ class TestRunFailingRowMetadata:
     # Fields that identify the test
     test_name: str
     table_name: str
-    column_name: typing.Optional[str]
+    column_name: str | None
     category: str
     description: str
     # Fields that identify the failing row. Some of these can occasionally
     # be arrays for tests that query multiple rows (e.g. uniqueness tests)
     # so for consistency we set them to always be arrays, even when there
     # is only one value
-    parid: typing.Optional[str]
-    taxyr: typing.Optional[str]
-    card: typing.Optional[typing.List[int]]
-    lline: typing.Optional[typing.List[int]]
-    class_: typing.Optional[typing.List[str]]
-    township_code: typing.Optional[str]
-    who: typing.Optional[typing.List[str]]
-    wen: typing.Optional[typing.List[str]]
+    parid: str | None
+    taxyr: str | None
+    card: list[int] | None
+    lline: list[int] | None
+    class_: list[str] | None
+    township_code: str | None
+    who: list[str] | None
+    wen: list[str] | None
     # Since the problematic fields can vary so widely, we store them as a
     # JSON blob
-    problematic_fields: typing.Dict
+    problematic_fields: dict
 
     @classmethod
     def create_list(
         cls,
-        test_categories: typing.List[TestCategory],
+        test_categories: list[TestCategory],
         run_results_filepath: str,
-    ) -> typing.List["TestRunFailingRowMetadata"]:
+    ) -> list["TestRunFailingRowMetadata"]:
         """Generate a list of TestRunFailingRowMetadata object from a list of
         TestCategory objects representing the categories in the run and a
         filepath to a run_results.json file."""
@@ -1132,7 +1129,7 @@ class TestRunFailingRowMetadata:
             if township_result.status == Status.FAIL
         ]
 
-    def to_dict(self) -> typing.Dict:
+    def to_dict(self) -> dict:
         output_data = dataclasses.asdict(self)
         # Serialize the "class" attribute to a more human-friendly name
         output_data["class"] = output_data.pop("class_")
@@ -1174,7 +1171,7 @@ def get_run_date_from_run_results(run_results_filepath: str) -> str:
 def get_test_cache_path(
     run_results_filepath: str,
     manifest_filepath: str,
-    townships: typing.Tuple[str],
+    townships: tuple[str, ...],
 ) -> str:
     """Return the path to the cache where test results are stored, or an
     empty string if no cache exists yet. The `run_results_filepath` and
@@ -1200,7 +1197,7 @@ def get_test_cache_path(
 
 def get_test_categories_from_file(
     file_path: str,
-) -> typing.List[TestCategory]:
+) -> list[TestCategory]:
     """Load a list of TestCategory objects from a cache located at
     `file_path`."""
     with open(file_path) as cache_file:
@@ -1212,7 +1209,7 @@ def get_test_categories_from_file(
 
 
 def save_test_categories_to_file(
-    test_categories: typing.List[TestCategory], file_path: str
+    test_categories: list[TestCategory], file_path: str
 ) -> None:
     """Save a list of TestCategory objects to a cache located at
     `file_path`."""
@@ -1227,8 +1224,8 @@ def save_test_categories_to_file(
 def get_test_categories_from_athena(
     run_results_filepath: str,
     manifest_filepath: str,
-    townships: typing.Tuple[str],
-) -> typing.List[TestCategory]:
+    townships: tuple[str, ...],
+) -> list[TestCategory]:
     """Load a list of TestCategory objects by querying Athena for
     test results generated from a `dbt test --store-failures` call,
     optionally filtering results by township."""
@@ -1246,10 +1243,10 @@ def get_test_categories_from_athena(
 
 
 def get_test_categories(
-    run_results: typing.Dict,
-    manifest: typing.Dict,
-    townships: typing.Tuple[str],
-) -> typing.List[TestCategory]:
+    run_results: dict,
+    manifest: dict,
+    townships: tuple[str, ...],
+) -> list[TestCategory]:
     """Given two artifacts from a `dbt test --store-failures` call (a
     run_results.json file dict and a manifest.json file dict) and an optional
     township filter, generates a list of TestCategory objects storing the
@@ -1263,7 +1260,7 @@ def get_test_categories(
         cursor_class=pyathena.arrow.cursor.ArrowCursor,
     ).cursor(unload=True)
 
-    tests_by_category: typing.Dict[str, TestCategory] = {}
+    tests_by_category: dict[str, TestCategory] = {}
 
     for run_result in run_results["results"]:
         unique_id = run_result["unique_id"]
@@ -1475,7 +1472,7 @@ def get_test_categories(
     return list(tests_by_category.values())
 
 
-def get_category_from_node(node: typing.Dict) -> str:
+def get_category_from_node(node: dict) -> str:
     """Given a Node for a test extracted from a dbt manifest, return the
     category that the test should go in."""
     if meta_category := node.get("meta", {}).get("category"):
@@ -1495,7 +1492,7 @@ def get_category_from_node(node: typing.Dict) -> str:
     return DEFAULT_TEST_CATEGORY
 
 
-def get_tablename_from_node(node: typing.Dict) -> str:
+def get_tablename_from_node(node: dict) -> str:
     """Given a Node for a test extracted from a dbt manifest, return the name
     of the table that the test is testing."""
     if meta_tablename := node.get("meta", {}).get("table_name"):
@@ -1538,7 +1535,7 @@ def get_tablename_from_node(node: typing.Dict) -> str:
     )
 
 
-def get_column_name_from_node(node: typing.Dict) -> typing.Optional[str]:
+def get_column_name_from_node(node: dict) -> str | None:
     """Given a Node for a test extracted from a dbt manifest, return the name
     of the column that the test is testing. Note that the column name is not
     always set, e.g. for tests that are defined on a table instead of on
