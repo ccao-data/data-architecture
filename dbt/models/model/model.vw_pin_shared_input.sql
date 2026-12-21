@@ -22,13 +22,26 @@ is triggered by sqoop-bot (runs after Sqoop grabs iasWorld data)
     )
 }}
 
-WITH uni AS (
+WITH pardat AS (
+    SELECT
+        *,
+        CASE
+            WHEN taxyr = (
+                    SELECT MAX(taxyr)
+                    FROM {{ source('iasworld', 'pardat') }}
+                ) THEN CAST(CAST(taxyr AS INT) - 1 AS VARCHAR) ELSE taxyr
+        END AS join_year
+    FROM {{ source('iasworld', 'pardat') }}
+),
+
+uni AS (
 
     SELECT
         -- Main PIN-level attribute data from iasWorld
         par.parid AS pin,
         SUBSTR(par.parid, 1, 10) AS pin10,
         par.taxyr AS year,
+        par.join_year,
         REGEXP_REPLACE(par.class, '[^[:alnum:]]', '') AS class,
         twn.triad_name,
         twn.triad_code,
@@ -52,7 +65,7 @@ WITH uni AS (
         sp.shp_parcel_mrr_side_ratio,
         sp.shp_parcel_num_vertices
 
-    FROM {{ source('iasworld', 'pardat') }} AS par
+    FROM pardat AS par
     LEFT JOIN {{ source('iasworld', 'legdat') }} AS leg
         ON par.parid = leg.parid
         AND par.taxyr = leg.taxyr
@@ -60,7 +73,7 @@ WITH uni AS (
         AND leg.deactivat IS NULL
     LEFT JOIN {{ source('spatial', 'parcel') }} AS sp
         ON SUBSTR(par.parid, 1, 10) = sp.pin10
-        AND par.taxyr = sp.year
+        AND par.join_year = sp.year
     LEFT JOIN {{ source('spatial', 'township') }} AS twn
         ON leg.user1 = CAST(twn.township_code AS VARCHAR)
     WHERE par.cur = 'Y'
@@ -424,10 +437,10 @@ SELECT
 FROM uni
 LEFT JOIN {{ ref('location.vw_pin10_location_fill') }} AS vwlf
     ON uni.pin10 = vwlf.pin10
-    AND uni.year = vwlf.year
+    AND uni.join_year = vwlf.year
 LEFT JOIN {{ ref('proximity.vw_pin10_proximity_fill') }} AS vwpf
     ON uni.pin10 = vwpf.pin10
-    AND uni.year = vwpf.year
+    AND uni.join_year = vwpf.year
 LEFT JOIN {{ ref('default.vw_pin_address') }} AS vwpa
     ON uni.pin = vwpa.pin
     AND uni.year = vwpa.year
@@ -442,11 +455,11 @@ LEFT JOIN housing_index
     AND uni.year = housing_index.year
 LEFT JOIN distressed_communities_index
     ON uni.pin10 = distressed_communities_index.pin10
-    AND uni.year
+    AND uni.join_year
     = distressed_communities_index.year
 LEFT JOIN affordability_risk_index
     ON uni.pin10 = affordability_risk_index.pin10
-    AND uni.year = affordability_risk_index.year
+    AND uni.join_year = affordability_risk_index.year
 LEFT JOIN tax_bill_amount AS tbill
     ON uni.pin = tbill.pin
     AND uni.year = tbill.year

@@ -137,6 +137,12 @@ sources_list <- bind_rows(list(
     "boundary" = "cps_attendance_elementary",
     "year" = "2025-2026"
   ),
+  "attendance_ele_2027" = c(
+    "source" = "https://data.cityofchicago.org/api/geospatial/",
+    "api_url" = "mrgk-aswi?method=export&format=GeoJSON",
+    "boundary" = "cps_attendance_elementary",
+    "year" = "2026-2027"
+  ),
 
   # CPS ATTENDANCE - SECONDARY
   "attendance_sec_0607" = c(
@@ -258,6 +264,12 @@ sources_list <- bind_rows(list(
     "api_url" = "xg7c-d8rm?method=export&format=GeoJSON",
     "boundary" = "cps_attendance_secondary",
     "year" = "2025-2026"
+  ),
+  "attendance_sec_2027" = c(
+    "source" = "https://data.cityofchicago.org/api/geospatial/",
+    "api_url" = "k39h-k557?method=export&format=GeoJSON",
+    "boundary" = "cps_attendance_secondary",
+    "year" = "2026-2027"
   ),
 
   # LOCATION

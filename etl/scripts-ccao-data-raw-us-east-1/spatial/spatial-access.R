@@ -22,6 +22,8 @@ sources_list <- bind_rows(list(
   ),
 
   # PARKS
+  # See https://hub-cookcountyil.opendata.arcgis.com/maps/74d19d6bd7f646ecb34c252ae17cd2f7/about # nolint
+  # for more information
   "prk_2021" = c(
     "source" = "https://opendata.arcgis.com/datasets/",
     "api_url" = "74d19d6bd7f646ecb34c252ae17cd2f7_7.geojson",

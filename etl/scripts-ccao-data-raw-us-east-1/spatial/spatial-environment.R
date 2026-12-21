@@ -20,20 +20,21 @@ remote_file_flood_fema <- file.path(
   paste0(current_year, ".geojson")
 )
 
-
+# Go to https://www.floodmaps.fema.gov/NFHL/status.shtml and enter "cook" in the
+# search box. Right click the download icon for Illinois and copy the link for
+# the zip file to extract a file name.
 fema_url <- "https://hazards.fema.gov/femaportal/NFHL/Download/ProductsDownLoadServlet?DFIRMID=17031C&state=ILLINOIS&county=COOK%20COUNTY&fileName=17031C_" # nolint
 
 fema_files <- c(
   "2021" = "20210615",
   "2022" = "20221130",
   "2023" = "20231006",
-  "2025" = "20251218"
+  "2025" = "20251218",
+  "2026" = "20260211"
 )
-
 
 # Write FEMA floodplains to S3 if they don't exist
 if (!aws.s3::object_exists(remote_file_flood_fema)) {
-  # Found here: https://www.floodmaps.fema.gov/NFHL/status.shtml
   tmp_file <- tempfile(fileext = ".zip")
   tmp_dir <- tempdir()
   download.file(
