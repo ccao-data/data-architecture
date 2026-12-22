@@ -12,6 +12,11 @@ Control table for `asmt` admin module - multi-jurisdiction version.
 Residential additions. Stores data about Home Improvement Exemptions (HIEs)
 and other information about `iasworld.dweldat` properties.
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
@@ -20,6 +25,11 @@ and other information about `iasworld.dweldat` properties.
 {% docs table_addrindx %}
 Address lookup tied to a table/column/line.
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
 {% enddocs %}
 
@@ -27,6 +37,11 @@ Address lookup tied to a table/column/line.
 
 {% docs table_aprval %}
 Summary of market values (no assessed values).
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `taxyr`, `parid`
 {% enddocs %}
@@ -62,6 +77,11 @@ as `iasworld.asmt_all`.
 {% docs table_cname %}
 Owner code table for owner names.
 
+### Nuance
+
+- To achieve uniqueness by `jur` and `ownnum`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `ownnum`
 {% enddocs %}
 
@@ -70,6 +90,11 @@ Owner code table for owner names.
 {% docs table_comdat %}
 Major building table for commercial properties, which includes basically any
 non-class 2 property besides land.
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `taxyr`, `parid`, `card`
 {% enddocs %}
@@ -121,6 +146,11 @@ CCAO land use code descriptions + edit code descriptions.
 Residential property characteristics table (excluding residential
 condominiums).
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `lline`
 {% enddocs %}
 
@@ -128,6 +158,11 @@ condominiums).
 
 {% docs table_enter %}
 Field inspection tracking table.
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `taxyr`, `parid`
 {% enddocs %}
@@ -139,6 +174,8 @@ Exemption applications table.
 
 ### Nuance
 
+- To achieve uniqueness by `parid`, `taxyr`, and `caseno` (the rest of the
+  primary key), filter for `cur = 'Y' AND deactivat IS NULL`.
 - Records before tax year 2024 are almost entirely approvals (`exstat = 'A'`).
   Denials were not recorded in the legacy system, and renewal tracking
   (`exstat = 'R'`) began in tax year 2024.
@@ -162,6 +199,8 @@ Exemption applicant information table.
 
 ### Nuance
 
+- To achieve uniqueness by `parid`, `taxyr`, and `caseno` (the rest of the
+  primary key), filter for `cur = 'Y' AND deactivat IS NULL`.
 - Data converted from the legacy system is missing a lot of personally
   identifiable information, so applicant names are often missing for older
   records. This is especially common for veterans with disabilities
@@ -212,6 +251,11 @@ NOTE: Some exemption codes are not included in these aggregations since they
 apply to AV rather than EAV, the most notable being
 `DV5: DISABLED VETERAN IDOR 100%`. For more information see [exemptions.xlsx](https://cookcounty.sharepoint.com/:x:/r/sites/Data-Assessor/Shared%20Documents/General/exemptions.xlsx).
 
+### Nuance
+
+- To achieve uniqueness by `jur`, `taxyr`, and `excode`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `excode`
 {% enddocs %}
 
@@ -222,6 +266,8 @@ Exemption administration detail lines tied to all or part of a parcel.
 
 ### Nuance
 
+- To achieve uniqueness by `parid`, `taxyr`, and the rest of the primary key,
+  filter for `cur = 'Y' AND deactivat IS NULL`.
 - Exemptions granted via Certificate of Error (CofE) only have a record in
   this table (and in `iasworld.exadmn` and `iasworld.exapp`) if the CofE was
   first processed in iasWorld. CofEs processed outside iasWorld, which make up
@@ -237,6 +283,11 @@ Exemption administration detail lines tied to all or part of a parcel.
 
 {% docs table_htagnt %}
 Agent/attorney code maintenance and name storage.
+
+### Nuance
+
+- To achieve uniqueness by `jur` and `agent`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `agent`
 {% enddocs %}
@@ -257,6 +308,11 @@ the end of 2025.***
 
 Main appeal tracking table. Used in the construction of Data Department
 appeal views.
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `taxyr`, `parid`, `heartyp`, `subkey`,
 `caseno`, `hrreas`
@@ -281,6 +337,11 @@ This table is still relatively new to us, and we are working on documenting it.
 Main land information table. Stores the land size, number of lines, proration,
 etc. of all parcels.
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `lline`
 {% enddocs %}
 
@@ -289,6 +350,11 @@ etc. of all parcels.
 {% docs table_legdat %}
 Parcel legal descriptions and addresses. Stores township, property address,
 and other location information about each parcel.
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `taxyr`, `parid`
 {% enddocs %}
@@ -307,6 +373,11 @@ Calp model.
 {% docs table_lpnbhd %}
 Neighborhood parameter table for calp, valuation models, etc.
 
+### Nuance
+
+- To achieve uniqueness by `jur`, `ver`, and `nbhd`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `ver`, `nbhd`
 {% enddocs %}
 
@@ -317,6 +388,8 @@ Taxpayer information such as name and mailing address.
 
 ### Nuance
 
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 - Taxpayer mailing addresses are not necessarily the same as property owner
   mailing addresses. For property owner addresses, see `iasworld.owndat`.
 
@@ -329,6 +402,11 @@ Taxpayer information such as name and mailing address.
 Outbuilding table. This is the main storage table for condo unit-level data.
 It also stores other miscellaneous sub-PIN information like HIEs.
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
@@ -339,6 +417,8 @@ Property owner information such as name and mailing address.
 
 ### Nuance
 
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 - Mailing addresses and owner names have not been regularly updated since 2017.
 - Property owner mailing addresses are not necessarily the same as taxpayer
   mailing addresses. For taxpayer addresses, see `iasworld.maildat`.
@@ -354,6 +434,11 @@ table, along with `iasworld.legdat`. Ensure every view is either based on this
 table or inner-joined to it to avoid including parcels reactivated by the
 treasurer.
 
+### Nuance
+
+- To achieve uniqueness by `parid` and `taxyr`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
+
 **Primary Key**: `jur`, `taxyr`, `parid`
 {% enddocs %}
 
@@ -364,6 +449,11 @@ Building permit ingestion and processing.
 
 See [`default.vw_pin_permit`](/#!/model/model.ccao_data_athena.default.vw_pin_permit)
 for a view of this table that selects active rows and relevant columns.
+
+### Nuance
+
+- To achieve uniqueness by `parid` and `num`, filter for
+  `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `parid`, `num`
 {% enddocs %}
@@ -381,6 +471,11 @@ Outbuilding cost table.
 {% docs table_sales %}
 Main table for tracking property sales. Sales are ingested and populated
 manually from IDOR's MyDec platform.
+
+### Nuance
+
+- To achieve uniqueness by `jur` and `parid` (and the rest of the primary
+  key), filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `jur`, `parid`, `saledt`, `instruno`
 {% enddocs %}
