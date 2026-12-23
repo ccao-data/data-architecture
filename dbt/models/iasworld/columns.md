@@ -290,15 +290,17 @@ Country
 ## cur
 
 {% docs column_cur %}
-Current record indicator. iasWorld table primary key uniqueness is conditional
-on `cur = 'Y'` except for `asmt_` tables.
+Current record indicator. For tables with a `cur` column, primary key
+uniqueness is conditional on `cur = 'Y' AND deactivat IS NULL`, except for
+`iasworld.asmt_all` and `iasworld.asmt_hist`, which use `procname` instead.
 {% enddocs %}
 
 ## deactivat
 
 {% docs column_deactivat %}
-Deactivate date. iasWorld table primary key uniqueness is conditional on
-`deactivat IS NULL` being `TRUE`.
+Deactivate date. For tables with a `deactivat` column, primary key uniqueness is
+conditional on `cur = 'Y' AND deactivat IS NULL`, except for `iasworld.asmt_all`
+and `iasworld.asmt_hist`, which use `procname` instead of `cur`.
 {% enddocs %}
 
 ## delinstalltype
