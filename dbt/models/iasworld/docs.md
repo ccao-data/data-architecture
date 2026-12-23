@@ -1,8 +1,3 @@
-{% docs shared_nuance_cur_deactivat %}
-To achieve uniqueness by the columns in this table's primary key, filter for
-`cur = 'Y' AND deactivat IS NULL`.
-{% enddocs %}
-
 # aasysjur
 
 {% docs table_aasysjur %}
@@ -19,7 +14,7 @@ and other information about `iasworld.dweldat` properties.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
@@ -31,7 +26,7 @@ Address lookup tied to a table/column/line.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
 {% enddocs %}
@@ -43,7 +38,7 @@ Summary of market values (no assessed values).
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`
 {% enddocs %}
@@ -81,7 +76,7 @@ Owner code table for owner names.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `ownnum`
 {% enddocs %}
@@ -94,7 +89,7 @@ non-class 2 property besides land.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `card`
 {% enddocs %}
@@ -148,7 +143,7 @@ condominiums).
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `lline`
 {% enddocs %}
@@ -160,7 +155,7 @@ Field inspection tracking table.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`
 {% enddocs %}
@@ -172,7 +167,7 @@ Exemption applications table.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 - Records before tax year 2024 are almost entirely approvals (`exstat = 'A'`).
   Denials were not recorded in the legacy system, and renewal tracking
   (`exstat = 'R'`) began in tax year 2024.
@@ -196,7 +191,7 @@ Exemption applicant information table.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 - Data converted from the legacy system is missing a lot of personally
   identifiable information, so applicant names are often missing for older
   records. This is especially common for veterans with disabilities
@@ -249,7 +244,7 @@ apply to AV rather than EAV, the most notable being
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `excode`
 {% enddocs %}
@@ -261,7 +256,7 @@ Exemption administration detail lines tied to all or part of a parcel.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 - Exemptions granted via Certificate of Error (CofE) only have a record in
   this table (and in `iasworld.exadmn` and `iasworld.exapp`) if the CofE was
   first processed in iasWorld. CofEs processed outside iasWorld, which make up
@@ -280,7 +275,7 @@ Agent/attorney code maintenance and name storage.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `agent`
 {% enddocs %}
@@ -304,7 +299,7 @@ appeal views.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `heartyp`, `subkey`,
 `caseno`, `hrreas`
@@ -331,7 +326,7 @@ etc. of all parcels.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `lline`
 {% enddocs %}
@@ -344,7 +339,7 @@ and other location information about each parcel.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`
 {% enddocs %}
@@ -365,7 +360,7 @@ Neighborhood parameter table for calp, valuation models, etc.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `ver`, `nbhd`
 {% enddocs %}
@@ -377,7 +372,7 @@ Taxpayer information such as name and mailing address.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 - Taxpayer mailing addresses are not necessarily the same as property owner
   mailing addresses. For property owner addresses, see `iasworld.owndat`.
 
@@ -392,7 +387,7 @@ It also stores other miscellaneous sub-PIN information like HIEs.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
@@ -404,7 +399,7 @@ Property owner information such as name and mailing address.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 - Mailing addresses and owner names have not been regularly updated since 2017.
 - Property owner mailing addresses are not necessarily the same as taxpayer
   mailing addresses. For taxpayer addresses, see `iasworld.maildat`.
@@ -422,7 +417,7 @@ treasurer.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `taxyr`, `parid`
 {% enddocs %}
@@ -437,7 +432,7 @@ for a view of this table that selects active rows and relevant columns.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `parid`, `num`
 {% enddocs %}
@@ -458,7 +453,7 @@ manually from IDOR's MyDec platform.
 
 ### Nuance
 
-- {{ doc("shared_nuance_cur_deactivat") }}
+- To achieve uniqueness by the columns in this table's primary key, filter for `cur = 'Y' AND deactivat IS NULL`.
 
 **Primary Key**: `parid`, `saledt`, `instruno`
 {% enddocs %}
