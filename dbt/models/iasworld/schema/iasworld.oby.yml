@@ -319,6 +319,14 @@ sources:
             description: Income type use
           - name: jur
             description: '{{ doc("column_jur") }}'
+            data_tests:
+              - accepted_values:
+                  name: iasworld_oby_jur_in_accepted_values
+                  arguments:
+                    values: ['016']
+                  config:
+                    meta:
+                      description: jur should always be '016'
           - name: lcf
             description: Factor used to calculate `RCNADJ`
           - name: lline

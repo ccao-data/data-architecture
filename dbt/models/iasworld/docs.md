@@ -1,3 +1,8 @@
+{% docs shared_nuance_cur_deactivat %}
+To achieve uniqueness by the columns in this table's primary key, filter for
+`cur = 'Y' AND deactivat IS NULL`.
+{% enddocs %}
+
 # aasysjur
 
 {% docs table_aasysjur %}
@@ -14,10 +19,9 @@ and other information about `iasworld.dweldat` properties.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
 # addrindx
@@ -27,10 +31,9 @@ Address lookup tied to a table/column/line.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
 {% enddocs %}
 
 # aprval
@@ -40,10 +43,9 @@ Summary of market values (no assessed values).
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # asmt_all
@@ -58,7 +60,7 @@ Data Department views.
 - Unlike most `iasworld` tables, this table _does not_ use `cur = 'Y'` to
   identify the most recent record (it uses `procname` instead).
 
-**Primary Key**: `jur`, `rolltype`, `valclass`, `valyear`, `distcode`,
+**Primary Key**: `rolltype`, `valclass`, `valyear`, `distcode`,
 `seq` `taxyr`, `parid`, `card`
 {% enddocs %}
 
@@ -68,7 +70,7 @@ Data Department views.
 History table for assessments that stores non-current records. Same schema
 as `iasworld.asmt_all`.
 
-**Primary Key**: `jur`, `rolltype`, `valclass`, `valyear`, `distcode`,
+**Primary Key**: `rolltype`, `valclass`, `valyear`, `distcode`,
 `seq` `taxyr`, `parid`, `card`
 {% enddocs %}
 
@@ -79,10 +81,9 @@ Owner code table for owner names.
 
 ### Nuance
 
-- To achieve uniqueness by `jur` and `ownnum`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `ownnum`
+**Primary Key**: `ownnum`
 {% enddocs %}
 
 # comdat
@@ -93,10 +94,9 @@ non-class 2 property besides land.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`
+**Primary Key**: `taxyr`, `parid`, `card`
 {% enddocs %}
 
 # comnt
@@ -104,7 +104,7 @@ non-class 2 property besides land.
 {% docs table_comnt %}
 *Unlimited* notes table.
 
-**Primary Key**: `jur`, `parid`, `code`, `comtno`, `caseno`
+**Primary Key**: `parid`, `code`, `comtno`, `caseno`
 {% enddocs %}
 
 # cvleg
@@ -113,7 +113,7 @@ non-class 2 property besides land.
 Conveyance/sales information. Holds additional info about each sale, such
 as PTAX-203 data.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `conveyno`
+**Primary Key**: `taxyr`, `parid`, `conveyno`
 {% enddocs %}
 
 # cvown
@@ -121,7 +121,7 @@ as PTAX-203 data.
 {% docs table_cvown %}
 Conveyance/owner information.
 
-**Primary Key**: `jur`, `taxyr`, `conveyno`, `ownseq`
+**Primary Key**: `taxyr`, `conveyno`, `ownseq`
 {% enddocs %}
 
 # cvtran
@@ -129,7 +129,7 @@ Conveyance/owner information.
 {% docs table_cvtran %}
 Header table for conveyance transactions.
 
-**Primary Key**: `jur`, `taxyr`, `conveyno`
+**Primary Key**: `taxyr`, `conveyno`
 {% enddocs %}
 
 # dedit
@@ -148,10 +148,9 @@ condominiums).
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `lline`
+**Primary Key**: `taxyr`, `parid`, `lline`
 {% enddocs %}
 
 # enter
@@ -161,10 +160,9 @@ Field inspection tracking table.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # exadmn
@@ -174,8 +172,7 @@ Exemption applications table.
 
 ### Nuance
 
-- To achieve uniqueness by `parid`, `taxyr`, and `caseno` (the rest of the
-  primary key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 - Records before tax year 2024 are almost entirely approvals (`exstat = 'A'`).
   Denials were not recorded in the legacy system, and renewal tracking
   (`exstat = 'R'`) began in tax year 2024.
@@ -189,7 +186,7 @@ Exemption applications table.
   identifiable information, such as applicant names. This is especially
   common for veterans with disabilities exemptions before tax year 2024.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
+**Primary Key**: `taxyr`, `parid`, `caseno`
 {% enddocs %}
 
 # exapp
@@ -199,14 +196,13 @@ Exemption applicant information table.
 
 ### Nuance
 
-- To achieve uniqueness by `parid`, `taxyr`, and `caseno` (the rest of the
-  primary key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 - Data converted from the legacy system is missing a lot of personally
   identifiable information, so applicant names are often missing for older
   records. This is especially common for veterans with disabilities
   exemptions before tax year 2024.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
+**Primary Key**: `taxyr`, `parid`, `caseno`
 {% enddocs %}
 
 # excode
@@ -253,10 +249,9 @@ apply to AV rather than EAV, the most notable being
 
 ### Nuance
 
-- To achieve uniqueness by `jur`, `taxyr`, and `excode`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `excode`
+**Primary Key**: `taxyr`, `excode`
 {% enddocs %}
 
 # exdet
@@ -266,8 +261,7 @@ Exemption administration detail lines tied to all or part of a parcel.
 
 ### Nuance
 
-- To achieve uniqueness by `parid`, `taxyr`, and the rest of the primary key,
-  filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 - Exemptions granted via Certificate of Error (CofE) only have a record in
   this table (and in `iasworld.exadmn` and `iasworld.exapp`) if the CofE was
   first processed in iasWorld. CofEs processed outside iasWorld, which make up
@@ -275,7 +269,7 @@ Exemption administration detail lines tied to all or part of a parcel.
   may also be missing, since staff did not always process them in iasWorld
   when this practice began.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `excode`,
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`, `excode`,
 `lineno`, `scrn`, `fld`
 {% enddocs %}
 
@@ -286,10 +280,9 @@ Agent/attorney code maintenance and name storage.
 
 ### Nuance
 
-- To achieve uniqueness by `jur` and `agent`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `agent`
+**Primary Key**: `agent`
 {% enddocs %}
 
 # htdates
@@ -297,7 +290,7 @@ Agent/attorney code maintenance and name storage.
 {% docs table_htdates %}
 Hearing date and note maintenance.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `heartyp`, `subkey`
+**Primary Key**: `taxyr`, `parid`, `heartyp`, `subkey`
 {% enddocs %}
 
 # htpar
@@ -311,10 +304,9 @@ appeal views.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `heartyp`, `subkey`,
+**Primary Key**: `taxyr`, `parid`, `heartyp`, `subkey`,
 `caseno`, `hrreas`
 {% enddocs %}
 
@@ -339,10 +331,9 @@ etc. of all parcels.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `lline`
+**Primary Key**: `taxyr`, `parid`, `lline`
 {% enddocs %}
 
 # legdat
@@ -353,10 +344,9 @@ and other location information about each parcel.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # lpmod
@@ -364,7 +354,7 @@ and other location information about each parcel.
 {% docs table_lpmod %}
 Calp model.
 
-**Primary Key**: `jur`, `ltype`, `lcode`, `ver`, `nmod`, `zmod`, `lmod`,
+**Primary Key**: `ltype`, `lcode`, `ver`, `nmod`, `zmod`, `lmod`,
 `smod`, `umod`
 {% enddocs %}
 
@@ -375,10 +365,9 @@ Neighborhood parameter table for calp, valuation models, etc.
 
 ### Nuance
 
-- To achieve uniqueness by `jur`, `ver`, and `nbhd`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `ver`, `nbhd`
+**Primary Key**: `ver`, `nbhd`
 {% enddocs %}
 
 # maildat
@@ -388,12 +377,11 @@ Taxpayer information such as name and mailing address.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 - Taxpayer mailing addresses are not necessarily the same as property owner
   mailing addresses. For property owner addresses, see `iasworld.owndat`.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # oby
@@ -404,10 +392,9 @@ It also stores other miscellaneous sub-PIN information like HIEs.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
 # owndat
@@ -417,13 +404,12 @@ Property owner information such as name and mailing address.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 - Mailing addresses and owner names have not been regularly updated since 2017.
 - Property owner mailing addresses are not necessarily the same as taxpayer
   mailing addresses. For taxpayer addresses, see `iasworld.maildat`.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # pardat
@@ -436,10 +422,9 @@ treasurer.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `taxyr`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # permit
@@ -452,8 +437,7 @@ for a view of this table that selects active rows and relevant columns.
 
 ### Nuance
 
-- To achieve uniqueness by `parid` and `num`, filter for
-  `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
 **Primary Key**: `parid`, `num`
 {% enddocs %}
@@ -474,10 +458,9 @@ manually from IDOR's MyDec platform.
 
 ### Nuance
 
-- To achieve uniqueness by `jur` and `parid` (and the rest of the primary
-  key), filter for `cur = 'Y' AND deactivat IS NULL`.
+- {{ doc("shared_nuance_cur_deactivat") }}
 
-**Primary Key**: `jur`, `parid`, `saledt`, `instruno`
+**Primary Key**: `parid`, `saledt`, `instruno`
 {% enddocs %}
 
 # splcom
@@ -485,7 +468,7 @@ manually from IDOR's MyDec platform.
 {% docs table_splcom %}
 Split tracking AKA divisions table.
 
-**Primary Key**: `jur`, `taxyr`, `splitno`
+**Primary Key**: `taxyr`, `splitno`
 {% enddocs %}
 
 # valclass
@@ -493,5 +476,5 @@ Split tracking AKA divisions table.
 {% docs table_valclass %}
 Class definitions and assessment levels.
 
-**Primary Key**: `jur`, `taxyr`, `rolltype`, `class`, `luc`, `vclass`
+**Primary Key**: `taxyr`, `rolltype`, `class`, `luc`, `vclass`
 {% enddocs %}
