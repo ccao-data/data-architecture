@@ -72,6 +72,14 @@ sources:
             description: Flag to indicate assessment record used in tax calculation
           - name: taxyr
             description: '{{ doc("shared_column_year") }}'
+          - name: tot13
+            description: Taxable AV
+          - name: tot30
+            description: HIE AV Amount
+          - name: tot32
+            description: Value After HIE
+          - name: tot51
+            description: Equalized assessed value. Only guaranteed to be correct when `procname = 'FINALEAV'`.
           - name: tottax
             description: Total tax
           - name: trans_id

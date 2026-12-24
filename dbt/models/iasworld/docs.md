@@ -10,7 +10,8 @@ Control table for `asmt` admin module - multi-jurisdiction version.
 
 {% docs table_addn %}
 Residential additions. Stores data about Home Improvement Exemptions (HIEs)
-and other information about `iasworld.dweldat` properties.
+(along with `iasworld.oby`) and other information about `iasworld.dweldat`
+properties.
 
 **Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
@@ -326,8 +327,9 @@ Taxpayer information such as name and mailing address.
 # oby
 
 {% docs table_oby %}
-Outbuilding table. This is the main storage table for condo unit-level data.
-It also stores other miscellaneous sub-PIN information like HIEs.
+Outbuilding table. This is the main storage table for condo unit-level data. It
+also stores other miscellaneous sub-PIN information like HIEs along with
+`iasworld.addn`.
 
 **Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
