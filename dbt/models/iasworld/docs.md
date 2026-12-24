@@ -320,7 +320,7 @@ Taxpayer information such as name and mailing address.
 - Taxpayer mailing addresses are not necessarily the same as property owner
   mailing addresses. For property owner addresses, see `iasworld.owndat`.
 
-**Primary Key**: `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`, `mailseq`
 {% enddocs %}
 
 # oby
