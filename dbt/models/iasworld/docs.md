@@ -121,7 +121,7 @@ CCAO land use code descriptions + edit code descriptions.
 Residential property characteristics table (excluding residential
 condominiums).
 
-**Primary Key**: `taxyr`, `parid`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`
 {% enddocs %}
 
 # enter
