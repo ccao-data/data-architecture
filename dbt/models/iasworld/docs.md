@@ -382,7 +382,12 @@ Outbuilding cost table.
 Main table for tracking property sales. Sales are ingested and populated
 manually from IDOR's MyDec platform.
 
-**Primary Key**: `parid`, `saledt`, `instruno`
+### Nuance
+
+- This table should be unique by `parid` and `instruno`, but is not due to
+  duplicate rows that cannot be removed from the source system.
+
+**Primary Key**: `parid`, `instruno`
 {% enddocs %}
 
 # splcom
