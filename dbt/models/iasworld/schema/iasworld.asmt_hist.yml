@@ -73,15 +73,15 @@ sources:
           - name: taxyr
             description: '{{ doc("shared_column_year") }}'
           - name: tot13
-            description: Taxable AV
+            description: '{{ doc("column_tot13") }}'
           - name: tot30
-            description: HIE AV Amount
+            description: '{{ doc("column_tot30") }}'
           - name: tot32
-            description: Value After HIE
+            description: '{{ doc("column_tot32") }}'
           - name: tot51
-            description: Equalized assessed value. Only guaranteed to be correct when `procname = 'FINALEAV'`.
+            description: '{{ doc("column_tot51") }}'
           - name: tottax
-            description: Total tax
+            description: '{{ doc("column_tottax") }}'
           - name: trans_id
             description: '{{ doc("column_trans_id") }}'
           - name: upd_status
@@ -101,9 +101,9 @@ sources:
           - name: valclass
             description: '{{ doc("column_valclass") }}'
           - name: valtax
-            description: Taxes
+            description: '{{ doc("column_valtax") }}'
           - name: valyear
-            description: Valuation year
+            description: '{{ doc("column_valyear") }}'
           - name: wen
             description: '{{ doc("shared_column_updated_at") }}'
           - name: wencalc

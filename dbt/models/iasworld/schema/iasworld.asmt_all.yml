@@ -219,9 +219,9 @@ sources:
                     meta:
                       description: taxyr should not be null
           - name: tot13
-            description: Taxable AV
+            description: '{{ doc("column_tot13") }}'
           - name: tot30
-            description: HIE AV Amount
+            description: '{{ doc("column_tot30") }}'
             data_tests:
               - accepted_range:
                   name: iasworld_asmt_all_tot30_lte_7500
@@ -233,7 +233,7 @@ sources:
                     meta:
                       description: tot30 (HIE TOT) should be <7500
           - name: tot32
-            description: Value After HIE
+            description: '{{ doc("column_tot32") }}'
             data_tests:
               - expression_is_true:
                   name: iasword_asmt_all_32_equals_29_minus_30_minus_31
@@ -244,9 +244,9 @@ sources:
                     meta:
                       description: TOT32 (Value After HIE) should be TOT29 - TOT30 - TOT31
           - name: tot51
-            description: Equalized assessed value. Only guaranteed to be correct when `procname = 'FINALEAV'`.
+            description: '{{ doc("column_tot51") }}'
           - name: tottax
-            description: Total tax
+            description: '{{ doc("column_tottax") }}'
           - name: trans_id
             description: '{{ doc("column_trans_id") }}'
           - name: upd_status
@@ -341,9 +341,9 @@ sources:
           - name: valclass
             description: '{{ doc("column_valclass") }}'
           - name: valtax
-            description: Taxes
+            description: '{{ doc("column_valtax") }}'
           - name: valyear
-            description: Valuation year
+            description: '{{ doc("column_valyear") }}'
           - name: wen
             description: '{{ doc("shared_column_updated_at") }}'
           - name: wencalc

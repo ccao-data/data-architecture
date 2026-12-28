@@ -928,6 +928,37 @@ Relative location
 Flag to indicate suppress value
 {% enddocs %}
 
+## tot13
+
+{% docs column_tot13 %}
+Taxable AV
+{% enddocs %}
+
+## tot30
+
+{% docs column_tot30 %}
+HIE AV Amount
+{% enddocs %}
+
+## tot32
+
+{% docs column_tot32 %}
+Value After HIE
+{% enddocs %}
+
+## tot51
+
+{% docs column_tot51 %}
+Equalized assessed value. Only guaranteed to be correct when `procname =
+'FINALEAV'`.
+{% enddocs %}
+
+## tottax
+
+{% docs column_tottax %}
+Total tax
+{% enddocs %}
+
 ## trans_id
 
 {% docs column_trans_id %}
@@ -998,6 +1029,18 @@ Total assessed value
 
 {% docs column_valclass %}
 Tax assessment class
+{% enddocs %}
+
+## valtax
+
+{% docs column_valtax %}
+Taxes
+{% enddocs %}
+
+## valyear
+
+{% docs column_valyear %}
+Valuation year
 {% enddocs %}
 
 ## vect
