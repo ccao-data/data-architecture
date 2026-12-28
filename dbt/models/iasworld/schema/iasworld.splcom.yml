@@ -27,7 +27,7 @@ sources:
           - name: deact_flag
             description: Parent/existing parcels deactivation flag
           - name: distcode
-            description: District code
+            description: '{{ doc("column_distcode") }}'
           - name: iasw_id
             description: '{{ doc("column_iasw_id") }}'
           - name: jur

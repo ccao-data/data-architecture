@@ -334,6 +334,12 @@ Mode of delivery value
 Override depreciation table
 {% enddocs %}
 
+## distcode
+
+{% docs column_distcode %}
+District code
+{% enddocs %}
+
 ## ecndep
 
 {% docs column_ecndep %}
@@ -574,6 +580,18 @@ Old sequence number
 Old year
 {% enddocs %}
 
+## ovrclass
+
+{% docs column_ovrclass %}
+Override class
+{% enddocs %}
+
+## ovrcodtax
+
+{% docs column_ovrcodtax %}
+Override code for taxes
+{% enddocs %}
+
 ## ovrmraval
 
 {% docs column_ovrmraval %}
@@ -590,6 +608,12 @@ Neighborhood number
 
 {% docs column_ovrrcnld %}
 Override replacement cost new less depreciation
+{% enddocs %}
+
+## ovrvaltax
+
+{% docs column_ovrvaltax %}
+Override value for taxes
 {% enddocs %}
 
 ## own1
@@ -926,6 +950,12 @@ Relative location
 
 {% docs column_suppress %}
 Flag to indicate suppress value
+{% enddocs %}
+
+## taxtable
+
+{% docs column_taxtable %}
+Flag to indicate assessment record used in tax calculation
 {% enddocs %}
 
 ## tot13

@@ -87,7 +87,7 @@ sources:
           - name: marstat
             description: '{{ doc("column_marstat") }}'
           - name: ovrclass
-            description: Override class
+            description: '{{ doc("column_ovrclass") }}'
           - name: ovrclass1
             description: Original class to be overridden
           - name: ownnum

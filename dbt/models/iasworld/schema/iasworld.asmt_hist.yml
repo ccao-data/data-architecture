@@ -29,7 +29,7 @@ sources:
           - name: deactivat
             description: '{{ doc("column_deactivat") }}'
           - name: distcode
-            description: District code
+            description: '{{ doc("column_distcode") }}'
           - name: iasw_id
             description: '{{ doc("column_iasw_id") }}'
           - name: jur
@@ -47,11 +47,11 @@ sources:
           - name: luc
             description: '{{ doc("column_luc") }}'
           - name: ovrclass
-            description: Override class
+            description: '{{ doc("column_ovrclass") }}'
           - name: ovrcodtax
-            description: Override code for taxes
+            description: '{{ doc("column_ovrcodtax") }}'
           - name: ovrvaltax
-            description: Override value for taxes
+            description: '{{ doc("column_ovrvaltax") }}'
           - name: parid
             description: '{{ doc("shared_column_pin") }}'
           - name: procdate
@@ -69,7 +69,7 @@ sources:
           - name: status
             description: '{{ doc("column_status") }}'
           - name: taxtable
-            description: Flag to indicate assessment record used in tax calculation
+            description: '{{ doc("column_taxtable") }}'
           - name: taxyr
             description: '{{ doc("shared_column_year") }}'
           - name: tot13
