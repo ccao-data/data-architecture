@@ -78,6 +78,14 @@ sources:
             description: '{{ doc("column_instruno") }}'
           - name: jur
             description: '{{ doc("column_jur") }}'
+            data_tests:
+              - accepted_values:
+                  name: iasworld_cvtran_jur_in_accepted_values
+                  arguments:
+                    values: ['016']
+                  config:
+                    meta:
+                      description: jur should always be '016'
           - name: linkno
             description: Used to tie multi-parcel sales together (either instrument number, or transfer number, or book/page)
           - name: loaded_at

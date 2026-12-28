@@ -10,9 +10,10 @@ Control table for `asmt` admin module - multi-jurisdiction version.
 
 {% docs table_addn %}
 Residential additions. Stores data about Home Improvement Exemptions (HIEs)
-and other information about `iasworld.dweldat` properties.
+(along with `iasworld.oby`) and other information about `iasworld.dweldat`
+properties.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
 # addrindx
@@ -20,7 +21,7 @@ and other information about `iasworld.dweldat` properties.
 {% docs table_addrindx %}
 Address lookup tied to a table/column/line.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`, `tble`, `tabseq`
 {% enddocs %}
 
 # aprval
@@ -28,7 +29,7 @@ Address lookup tied to a table/column/line.
 {% docs table_aprval %}
 Summary of market values (no assessed values).
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # asmt_all
@@ -43,8 +44,8 @@ Data Department views.
 - Unlike most `iasworld` tables, this table _does not_ use `cur = 'Y'` to
   identify the most recent record (it uses `procname` instead).
 
-**Primary Key**: `jur`, `rolltype`, `valclass`, `valyear`, `distcode`,
-`seq` `taxyr`, `parid`, `card`
+**Primary Key**: `parid`, `taxyr`, `rolltype`, `valclass`, `valyear`,
+`distcode`, `seq`
 {% enddocs %}
 
 # asmt_hist
@@ -53,8 +54,8 @@ Data Department views.
 History table for assessments that stores non-current records. Same schema
 as `iasworld.asmt_all`.
 
-**Primary Key**: `jur`, `rolltype`, `valclass`, `valyear`, `distcode`,
-`seq` `taxyr`, `parid`, `card`
+**Primary Key**: `parid`, `taxyr`, `rolltype`, `valclass`, `valyear`,
+`distcode`, `seq`
 {% enddocs %}
 
 # cname
@@ -62,7 +63,7 @@ as `iasworld.asmt_all`.
 {% docs table_cname %}
 Owner code table for owner names.
 
-**Primary Key**: `jur`, `ownnum`
+**Primary Key**: `ownnum`
 {% enddocs %}
 
 # comdat
@@ -71,7 +72,7 @@ Owner code table for owner names.
 Major building table for commercial properties, which includes basically any
 non-class 2 property besides land.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`
+**Primary Key**: `taxyr`, `parid`, `card`
 {% enddocs %}
 
 # comnt
@@ -79,7 +80,7 @@ non-class 2 property besides land.
 {% docs table_comnt %}
 *Unlimited* notes table.
 
-**Primary Key**: `jur`, `parid`, `code`, `comtno`, `caseno`
+**Primary Key**: `parid`, `code`, `comtno`, `caseno`
 {% enddocs %}
 
 # cvleg
@@ -88,7 +89,7 @@ non-class 2 property besides land.
 Conveyance/sales information. Holds additional info about each sale, such
 as PTAX-203 data.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `conveyno`
+**Primary Key**: `taxyr`, `parid`, `conveyno`
 {% enddocs %}
 
 # cvown
@@ -96,7 +97,7 @@ as PTAX-203 data.
 {% docs table_cvown %}
 Conveyance/owner information.
 
-**Primary Key**: `jur`, `taxyr`, `conveyno`, `ownseq`
+**Primary Key**: `taxyr`, `conveyno`, `ownseq`
 {% enddocs %}
 
 # cvtran
@@ -104,7 +105,7 @@ Conveyance/owner information.
 {% docs table_cvtran %}
 Header table for conveyance transactions.
 
-**Primary Key**: `jur`, `taxyr`, `conveyno`
+**Primary Key**: `taxyr`, `conveyno`
 {% enddocs %}
 
 # dedit
@@ -121,7 +122,7 @@ CCAO land use code descriptions + edit code descriptions.
 Residential property characteristics table (excluding residential
 condominiums).
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`
 {% enddocs %}
 
 # enter
@@ -129,7 +130,7 @@ condominiums).
 {% docs table_enter %}
 Field inspection tracking table.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # exadmn
@@ -152,7 +153,7 @@ Exemption applications table.
   identifiable information, such as applicant names. This is especially
   common for veterans with disabilities exemptions before tax year 2024.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
+**Primary Key**: `taxyr`, `parid`, `caseno`
 {% enddocs %}
 
 # exapp
@@ -167,7 +168,7 @@ Exemption applicant information table.
   records. This is especially common for veterans with disabilities
   exemptions before tax year 2024.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `caseno`
+**Primary Key**: `taxyr`, `parid`, `caseno`
 {% enddocs %}
 
 # excode
@@ -212,7 +213,7 @@ NOTE: Some exemption codes are not included in these aggregations since they
 apply to AV rather than EAV, the most notable being
 `DV5: DISABLED VETERAN IDOR 100%`. For more information see [exemptions.xlsx](https://cookcounty.sharepoint.com/:x:/r/sites/Data-Assessor/Shared%20Documents/General/exemptions.xlsx).
 
-**Primary Key**: `jur`, `taxyr`, `excode`
+**Primary Key**: `taxyr`, `excode`
 {% enddocs %}
 
 # exdet
@@ -229,7 +230,7 @@ Exemption administration detail lines tied to all or part of a parcel.
   may also be missing, since staff did not always process them in iasWorld
   when this practice began.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`, `excode`,
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`, `excode`,
 `lineno`, `scrn`, `fld`
 {% enddocs %}
 
@@ -238,7 +239,7 @@ Exemption administration detail lines tied to all or part of a parcel.
 {% docs table_htagnt %}
 Agent/attorney code maintenance and name storage.
 
-**Primary Key**: `jur`, `agent`
+**Primary Key**: `agent`
 {% enddocs %}
 
 # htdates
@@ -246,7 +247,7 @@ Agent/attorney code maintenance and name storage.
 {% docs table_htdates %}
 Hearing date and note maintenance.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `heartyp`, `subkey`
+**Primary Key**: `taxyr`, `parid`, `heartyp`, `subkey`
 {% enddocs %}
 
 # htpar
@@ -258,7 +259,7 @@ the end of 2025.***
 Main appeal tracking table. Used in the construction of Data Department
 appeal views.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `heartyp`, `subkey`,
+**Primary Key**: `taxyr`, `parid`, `heartyp`, `subkey`,
 `caseno`, `hrreas`
 {% enddocs %}
 
@@ -281,7 +282,7 @@ This table is still relatively new to us, and we are working on documenting it.
 Main land information table. Stores the land size, number of lines, proration,
 etc. of all parcels.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `lline`
+**Primary Key**: `taxyr`, `parid`, `lline`
 {% enddocs %}
 
 # legdat
@@ -290,7 +291,7 @@ etc. of all parcels.
 Parcel legal descriptions and addresses. Stores township, property address,
 and other location information about each parcel.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # lpmod
@@ -298,7 +299,7 @@ and other location information about each parcel.
 {% docs table_lpmod %}
 Calp model.
 
-**Primary Key**: `jur`, `ltype`, `lcode`, `ver`, `nmod`, `zmod`, `lmod`,
+**Primary Key**: `ltype`, `lcode`, `ver`, `nmod`, `zmod`, `lmod`,
 `smod`, `umod`
 {% enddocs %}
 
@@ -307,7 +308,7 @@ Calp model.
 {% docs table_lpnbhd %}
 Neighborhood parameter table for calp, valuation models, etc.
 
-**Primary Key**: `jur`, `ver`, `nbhd`
+**Primary Key**: `ver`, `nbhd`
 {% enddocs %}
 
 # maildat
@@ -320,16 +321,17 @@ Taxpayer information such as name and mailing address.
 - Taxpayer mailing addresses are not necessarily the same as property owner
   mailing addresses. For property owner addresses, see `iasworld.owndat`.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`, `mailseq`
 {% enddocs %}
 
 # oby
 
 {% docs table_oby %}
-Outbuilding table. This is the main storage table for condo unit-level data.
-It also stores other miscellaneous sub-PIN information like HIEs.
+Outbuilding table. This is the main storage table for condo unit-level data. It
+also stores other miscellaneous sub-PIN information like HIEs along with
+`iasworld.addn`.
 
-**Primary Key**: `jur`, `taxyr`, `parid`, `card`, `lline`
+**Primary Key**: `taxyr`, `parid`, `card`, `lline`
 {% enddocs %}
 
 # owndat
@@ -343,7 +345,7 @@ Property owner information such as name and mailing address.
 - Property owner mailing addresses are not necessarily the same as taxpayer
   mailing addresses. For taxpayer addresses, see `iasworld.maildat`.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # pardat
@@ -354,7 +356,7 @@ table, along with `iasworld.legdat`. Ensure every view is either based on this
 table or inner-joined to it to avoid including parcels reactivated by the
 treasurer.
 
-**Primary Key**: `jur`, `taxyr`, `parid`
+**Primary Key**: `taxyr`, `parid`
 {% enddocs %}
 
 # permit
@@ -382,7 +384,12 @@ Outbuilding cost table.
 Main table for tracking property sales. Sales are ingested and populated
 manually from IDOR's MyDec platform.
 
-**Primary Key**: `jur`, `parid`, `saledt`, `instruno`
+### Nuance
+
+- This table should be unique by `parid` and `instruno`, but is not due to
+  duplicate rows that cannot be removed from the source system.
+
+**Primary Key**: `parid`, `instruno`
 {% enddocs %}
 
 # splcom
@@ -390,7 +397,7 @@ manually from IDOR's MyDec platform.
 {% docs table_splcom %}
 Split tracking AKA divisions table.
 
-**Primary Key**: `jur`, `taxyr`, `splitno`
+**Primary Key**: `taxyr`, `splitno`
 {% enddocs %}
 
 # valclass
@@ -398,5 +405,5 @@ Split tracking AKA divisions table.
 {% docs table_valclass %}
 Class definitions and assessment levels.
 
-**Primary Key**: `jur`, `taxyr`, `rolltype`, `class`, `luc`, `vclass`
+**Primary Key**: `taxyr`, `rolltype`, `class`, `luc`, `vclass`
 {% enddocs %}

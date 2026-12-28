@@ -290,13 +290,18 @@ Country
 ## cur
 
 {% docs column_cur %}
-Current record indicator
+Current record indicator. For tables with a `cur` column, primary key uniqueness
+is conditional on `cur = 'Y' AND deactivat IS NULL`, except for
+`iasworld.asmt_all` and `iasworld.asmt_hist`, which use `procname` instead of
+`cur`.
 {% enddocs %}
 
 ## deactivat
 
 {% docs column_deactivat %}
-Deactivate date
+Deactivate date. For tables with a `deactivat` column, primary key uniqueness is
+conditional on `cur = 'Y' AND deactivat IS NULL`, except for `iasworld.asmt_all`
+and `iasworld.asmt_hist`, which use `procname` instead of `cur`.
 {% enddocs %}
 
 ## delinstalltype
@@ -327,6 +332,12 @@ Mode of delivery value
 
 {% docs column_deprt %}
 Override depreciation table
+{% enddocs %}
+
+## distcode
+
+{% docs column_distcode %}
+District code
 {% enddocs %}
 
 ## ecndep
@@ -569,6 +580,18 @@ Old sequence number
 Old year
 {% enddocs %}
 
+## ovrclass
+
+{% docs column_ovrclass %}
+Override class
+{% enddocs %}
+
+## ovrcodtax
+
+{% docs column_ovrcodtax %}
+Override code for taxes
+{% enddocs %}
+
 ## ovrmraval
 
 {% docs column_ovrmraval %}
@@ -585,6 +608,12 @@ Neighborhood number
 
 {% docs column_ovrrcnld %}
 Override replacement cost new less depreciation
+{% enddocs %}
+
+## ovrvaltax
+
+{% docs column_ovrvaltax %}
+Override value for taxes
 {% enddocs %}
 
 ## own1
@@ -923,6 +952,43 @@ Relative location
 Flag to indicate suppress value
 {% enddocs %}
 
+## taxtable
+
+{% docs column_taxtable %}
+Flag to indicate assessment record used in tax calculation
+{% enddocs %}
+
+## tot13
+
+{% docs column_tot13 %}
+Taxable AV
+{% enddocs %}
+
+## tot30
+
+{% docs column_tot30 %}
+HIE AV Amount
+{% enddocs %}
+
+## tot32
+
+{% docs column_tot32 %}
+Value After HIE
+{% enddocs %}
+
+## tot51
+
+{% docs column_tot51 %}
+Equalized assessed value. Only guaranteed to be correct when `procname =
+'FINALEAV'`.
+{% enddocs %}
+
+## tottax
+
+{% docs column_tottax %}
+Total tax
+{% enddocs %}
+
 ## trans_id
 
 {% docs column_trans_id %}
@@ -993,6 +1059,18 @@ Total assessed value
 
 {% docs column_valclass %}
 Tax assessment class
+{% enddocs %}
+
+## valtax
+
+{% docs column_valtax %}
+Taxes
+{% enddocs %}
+
+## valyear
+
+{% docs column_valyear %}
+Valuation year
 {% enddocs %}
 
 ## vect

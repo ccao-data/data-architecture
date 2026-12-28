@@ -37,6 +37,14 @@ sources:
             description: '{{ doc("column_iasw_id") }}'
           - name: jur
             description: '{{ doc("column_jur") }}'
+            data_tests:
+              - accepted_values:
+                  name: iasworld_comnt_jur_in_accepted_values
+                  arguments:
+                    values: ['016']
+                  config:
+                    meta:
+                      description: jur should always be '016'
           - name: loaded_at
             description: '{{ doc("shared_column_loaded_at") }}'
           - name: parid

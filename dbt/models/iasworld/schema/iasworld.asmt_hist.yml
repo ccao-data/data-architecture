@@ -29,21 +29,29 @@ sources:
           - name: deactivat
             description: '{{ doc("column_deactivat") }}'
           - name: distcode
-            description: District code
+            description: '{{ doc("column_distcode") }}'
           - name: iasw_id
             description: '{{ doc("column_iasw_id") }}'
           - name: jur
             description: '{{ doc("column_jur") }}'
+            data_tests:
+              - accepted_values:
+                  name: iasworld_asmt_hist_jur_in_accepted_values
+                  arguments:
+                    values: ['016']
+                  config:
+                    meta:
+                      description: jur should always be '016'
           - name: loaded_at
             description: '{{ doc("shared_column_loaded_at") }}'
           - name: luc
             description: '{{ doc("column_luc") }}'
           - name: ovrclass
-            description: Override class
+            description: '{{ doc("column_ovrclass") }}'
           - name: ovrcodtax
-            description: Override code for taxes
+            description: '{{ doc("column_ovrcodtax") }}'
           - name: ovrvaltax
-            description: Override value for taxes
+            description: '{{ doc("column_ovrvaltax") }}'
           - name: parid
             description: '{{ doc("shared_column_pin") }}'
           - name: procdate
@@ -61,11 +69,19 @@ sources:
           - name: status
             description: '{{ doc("column_status") }}'
           - name: taxtable
-            description: Flag to indicate assessment record used in tax calculation
+            description: '{{ doc("column_taxtable") }}'
           - name: taxyr
             description: '{{ doc("shared_column_year") }}'
+          - name: tot13
+            description: '{{ doc("column_tot13") }}'
+          - name: tot30
+            description: '{{ doc("column_tot30") }}'
+          - name: tot32
+            description: '{{ doc("column_tot32") }}'
+          - name: tot51
+            description: '{{ doc("column_tot51") }}'
           - name: tottax
-            description: Total tax
+            description: '{{ doc("column_tottax") }}'
           - name: trans_id
             description: '{{ doc("column_trans_id") }}'
           - name: upd_status
@@ -85,9 +101,9 @@ sources:
           - name: valclass
             description: '{{ doc("column_valclass") }}'
           - name: valtax
-            description: Taxes
+            description: '{{ doc("column_valtax") }}'
           - name: valyear
-            description: Valuation year
+            description: '{{ doc("column_valyear") }}'
           - name: wen
             description: '{{ doc("shared_column_updated_at") }}'
           - name: wencalc

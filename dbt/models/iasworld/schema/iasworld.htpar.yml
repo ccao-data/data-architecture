@@ -146,6 +146,14 @@ sources:
             description: '{{ doc("column_iasw_id") }}'
           - name: jur
             description: '{{ doc("column_jur") }}'
+            data_tests:
+              - accepted_values:
+                  name: iasworld_htpar_jur_in_accepted_values
+                  arguments:
+                    values: ['016']
+                  config:
+                    meta:
+                      description: jur should always be '016'
           - name: loaded_at
             description: '{{ doc("shared_column_loaded_at") }}'
           - name: loc
@@ -389,13 +397,15 @@ sources:
                     cpaddr3 should be either 5 characters long or 10 characters
                     with a hyphen
           - unique_combination_of_columns:
-              name: iasworld_htpar_unique_by_parid_caseno_taxyr_subkey
+              name: iasworld_htpar_unique_by_parid_caseno_taxyr_subkey_heartyp_hrreas
               arguments:
                 combination_of_columns:
                   - parid
                   - caseno
                   - taxyr
                   - subkey
+                  - heartyp
+                  - hrreas
                 additional_select_columns:
                   - column: who
                     alias: who
@@ -405,10 +415,10 @@ sources:
                     agg_func: array_agg
               config:
                 where: *unique-conditions
-                error_if: ">2"
                 meta:
                   description: >
-                    htpar should be unique by parid, caseno, taxyr, and subkey
+                    htpar should be unique by parid, caseno, taxyr, subkey,
+                    heartyp, and hrreas
           - expression_is_true:
               name: iasworld_htpar_user104_in_accepted_values
               arguments:
